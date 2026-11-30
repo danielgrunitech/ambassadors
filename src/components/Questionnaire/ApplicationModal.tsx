@@ -15,6 +15,7 @@ import { ApplicationFormData, SubmissionRecord } from '../../types';
 import {
   ISRAELI_INSTITUTIONS,
   STUDY_YEARS,
+  FIELDS_OF_STUDY,
   DIGITAL_PLATFORMS
 } from '../../data/content';
 import {
@@ -146,9 +147,16 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
       if (formData.institution === 'מוסד לימודים אחר...' && !formData.customInstitution?.trim()) {
         newErrors.customInstitution = 'נא לציין את שם מוסד הלימודים';
       }
-      if (!formData.fieldOfStudy.trim()) newErrors.fieldOfStudy = 'נא לציין חוג / פקולטה';
+      if (!formData.fieldOfStudy.trim()) {
+        newErrors.fieldOfStudy = 'נא לבחור חוג / פקולטה';
+      } else if (formData.fieldOfStudy === 'תחום לימודים אחר...' && !formData.customFieldOfStudy?.trim()) {
+        newErrors.customFieldOfStudy = 'נא לציין את תחום הלימודים / התואר שלך';
+      }
       if (!formData.hobbiesAndInterests.trim()) {
         newErrors.hobbiesAndInterests = 'ספרו לנו קצת על התחביבים ותחומי העניין שלכם!';
+      }
+      if (formData.preferredPlatforms?.includes('אחר') && !formData.customPlatform?.trim()) {
+        newErrors.customPlatform = 'נא לציין היכן אתם אוהבים לפרסם תוכן';
       }
     }
 
@@ -619,17 +627,33 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
 
                         {/* Field of Study */}
                         <div className="sm:col-span-2">
-                          <label className="block text-sm font-google-heading font-medium text-gray-800 mb-1.5">
-                            חוג / פקולטה <span className="text-[#EA4335] font-bold">*</span>
-                          </label>
-                          <input
-                            type="text"
+                          <CustomSelect
+                            label="חוג / פקולטה"
+                            required
                             value={formData.fieldOfStudy}
-                            onChange={(e) => handleChange('fieldOfStudy', e.target.value)}
-                            placeholder="למשל: מדעי המחשב, משפטים, פסיכולוגיה, הנדסת תעשייה וניהול..."
-                            className="w-full px-4 py-3 rounded-2xl border border-gray-300 hover:border-gray-400 focus:border-[#1a73e8] focus:ring-4 focus:ring-blue-500/10 bg-gray-50/50 hover:bg-white focus:bg-white text-gray-900 text-sm transition-all outline-none font-google-body placeholder-gray-400"
+                            onChange={(val) => handleChange('fieldOfStudy', val)}
+                            options={FIELDS_OF_STUDY}
+                            placeholder="בחר/י חוג / תואר מהרשימה..."
+                            error={errors.fieldOfStudy}
+                            searchable
                           />
-                          {errors.fieldOfStudy && <p className="text-xs text-[#EA4335] mt-1.5 font-medium">{errors.fieldOfStudy}</p>}
+                          {formData.fieldOfStudy === 'תחום לימודים אחר...' && (
+                            <div className="mt-3">
+                              <label className="block text-xs font-google-heading font-medium text-gray-700 mb-1">
+                                שם החוג / התואר: <span className="text-[#EA4335]">*</span>
+                              </label>
+                              <input
+                                type="text"
+                                value={formData.customFieldOfStudy || ''}
+                                onChange={(e) => handleChange('customFieldOfStudy', e.target.value)}
+                                placeholder="למשל: פיזיקה, מדעי המדינה, קרימינולוגיה..."
+                                className="w-full px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 focus:border-[#1a73e8] focus:ring-2 focus:ring-blue-500/10 bg-gray-50 hover:bg-white focus:bg-white text-gray-900 text-sm outline-none font-google-body placeholder-gray-400"
+                              />
+                              {errors.customFieldOfStudy && (
+                                <p className="text-xs text-[#EA4335] mt-1 font-medium">{errors.customFieldOfStudy}</p>
+                              )}
+                            </div>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -700,6 +724,24 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                             );
                           })}
                         </div>
+
+                        {formData.preferredPlatforms?.includes('אחר') && (
+                          <div className="mt-3">
+                            <label className="block text-xs font-google-heading font-medium text-gray-700 mb-1">
+                              היכן אתם אוהבים לפרסם תוכן? <span className="text-[#EA4335]">*</span>
+                            </label>
+                            <input
+                              type="text"
+                              value={formData.customPlatform || ''}
+                              onChange={(e) => handleChange('customPlatform', e.target.value)}
+                              placeholder="למשל: X (Twitter), Substack, קבוצת וואטסאפ, פודקאסט..."
+                              className="w-full px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 focus:border-[#1a73e8] focus:ring-2 focus:ring-blue-500/10 bg-gray-50 hover:bg-white focus:bg-white text-gray-900 text-sm outline-none font-google-body placeholder-gray-400"
+                            />
+                            {errors.customPlatform && (
+                              <p className="text-xs text-[#EA4335] mt-1 font-medium">{errors.customPlatform}</p>
+                            )}
+                          </div>
+                        )}
                       </div>
 
                       {/* Social Media Links */}

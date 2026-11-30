@@ -45,8 +45,10 @@ export interface ApplicationFormData {
   customInstitution?: string;
   currentYear: string;
   fieldOfStudy: string;
+  customFieldOfStudy?: string;
   hobbiesAndInterests: string;
   preferredPlatforms: string[];
+  customPlatform?: string;
   linkedInUrl?: string;
   tiktokUrl?: string;
   instagramUrl?: string;

@@ -15,8 +15,10 @@ export const INITIAL_FORM_DATA: ApplicationFormData = {
   customInstitution: '',
   currentYear: 'שנה ב\'',
   fieldOfStudy: '',
+  customFieldOfStudy: '',
   hobbiesAndInterests: '',
   preferredPlatforms: [],
+  customPlatform: '',
   linkedInUrl: '',
   tiktokUrl: '',
   instagramUrl: '',
@@ -75,6 +77,15 @@ export const SUPABASE_ANON_KEY = 'sb_publishable_WHfzg0TuS3ytdpIABKwGUQ_RH544PiT
 
 export const sendToSupabase = async (record: SubmissionRecord): Promise<boolean> => {
   try {
+    const resolvedFieldOfStudy =
+      record.fieldOfStudy === 'תחום לימודים אחר...' && record.customFieldOfStudy?.trim()
+        ? record.customFieldOfStudy.trim()
+        : record.fieldOfStudy;
+
+    const resolvedPlatforms = (record.preferredPlatforms || []).map((p) =>
+      p === 'אחר' && record.customPlatform?.trim() ? `אחר: ${record.customPlatform.trim()}` : p
+    );
+
     const basePayload = {
       id: record.id,
       full_name: record.fullName,
@@ -83,9 +94,9 @@ export const sendToSupabase = async (record: SubmissionRecord): Promise<boolean>
       institution: record.institution,
       custom_institution: record.customInstitution || null,
       current_year: record.currentYear,
-      field_of_study: record.fieldOfStudy,
+      field_of_study: resolvedFieldOfStudy,
       hobbies_and_interests: record.hobbiesAndInterests,
-      preferred_platforms: record.preferredPlatforms || [],
+      preferred_platforms: resolvedPlatforms,
       linkedin_url: record.linkedInUrl || null,
       tiktok_url: record.tiktokUrl || null,
       instagram_url: record.instagramUrl || null,
