@@ -163,11 +163,7 @@ export const PROGRAM_BENEFITS: ProgramBenefit[] = [
       'מסלול Tech/מפתחים: קוד, Google AI Studio ו-Gemini API',
       'מסלול Non-Tech (לכלל הפקולטות): ניתוח PDFs ענקיים, הצלבת מקורות ומחקר',
       'למידה ושימוש ב-Skills וכלים פרקטיים שמצילים זמן אמיתי בלימודים'
-    ],
-    link: {
-      url: 'https://gemini.google/students/',
-      text: 'למידע על תוכנית הסטודנטים הרשמית של Gemini'
-    }
+    ]
   },
   {
     id: 'certification',
