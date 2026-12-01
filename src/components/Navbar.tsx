@@ -36,24 +36,21 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 bg-black/90 backdrop-blur-md z-50 border-b border-white/10 transition-all">
-      {/* Google 4-Color Accent Line */}
-      <div className="h-0.5 w-full bg-gradient-to-r from-[#4285F4] via-[#EA4335] via-[#FBBC04] to-[#34A853]" />
+    <nav className="fixed top-0 left-0 right-0 bg-[#FFFFFF] z-50 border-b border-[#E2E8F0]">
+      {/* Official 4-Color Google Hairline Bar (Page 1 Cover Accent) */}
+      <div className="h-[3px] w-full bg-gradient-to-r from-[#4285F4] via-[#EA4335] via-[#FBBC04] to-[#34A853]" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        {/* Brand Logo - Official Dark Mode Lockup (Page 3 & 4 of brand book) */}
+        {/* Official Primary Logo Lockup - Light Mode (Page 3 of Visual Identity) */}
         <div className="flex items-center gap-3">
-          <a href="#" className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 rounded-full bg-white/10 border border-white/15 flex items-center justify-center p-1.5 shrink-0 group-hover:scale-105 transition-transform">
-              <GoogleGIcon size={20} />
-            </div>
-            <span className="font-google-heading font-semibold text-white text-base sm:text-lg tracking-tight">
+          <a href="#" className="flex items-center gap-2.5" dir="ltr">
+            <GoogleGIcon size={22} />
+            <span className="font-google-heading font-medium text-[#000000] text-base sm:text-[17px] tracking-tight whitespace-nowrap">
               Google Student Ambassadors
             </span>
           </a>
-          <span className="bg-[#131722] text-[#3186FF] text-xs font-semibold px-2.5 py-0.5 rounded-full border border-[#3186FF]/30 hidden sm:inline-flex items-center gap-1">
-            <span>✦</span>
-            <span>ישראל</span>
+          <span className="bg-[#F0F4FA] text-[#3186FF] text-xs font-google-heading font-semibold px-2.5 py-0.5 rounded-full hidden sm:inline-flex items-center">
+            ישראל
           </span>
         </div>
 
@@ -63,7 +60,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               key={link.href}
               onClick={() => handleNavClick(link.href)}
-              className="font-google-heading text-sm font-medium text-gray-300 hover:text-white transition-colors cursor-pointer"
+              className="font-google-heading text-sm font-medium text-[#475569] hover:text-[#000000] transition-colors cursor-pointer"
             >
               {link.label}
             </button>
@@ -77,11 +74,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               onClick={onOpenSubmissions}
               title="פאנל ניהול (מנהל בלבד)"
-              className="relative p-2 rounded-full text-[#3186FF] bg-blue-950/40 hover:bg-blue-900/60 transition-colors border border-blue-500/30"
+              className="relative p-2 rounded-full text-[#3186FF] bg-[#F0F4FA] hover:bg-[#3186FF] hover:text-[#FFFFFF] transition-colors border border-[#DCE4F0] cursor-pointer"
             >
               <ClipboardList className="w-4 h-4" />
               {submissionsCount > 0 && (
-                <span className="absolute -top-1 -left-1 bg-red-500 text-white text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">
+                <span className="absolute -top-1 -left-1 bg-[#000000] text-[#FFFFFF] text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center">
                   {submissionsCount}
                 </span>
               )}
@@ -91,7 +88,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Primary CTA Button */}
           <button
             onClick={onOpenApply}
-            className="bg-[#3186FF] hover:bg-[#2563EB] text-white px-5 sm:px-6 py-2 rounded-full font-google-heading text-sm font-bold transition-all inline-flex items-center gap-2 shadow-sm hover:shadow-[#3186FF]/30 active:scale-95 cursor-pointer"
+            className="bg-[#000000] hover:bg-[#3186FF] text-[#FFFFFF] px-5 sm:px-6 py-2 rounded-full font-google-heading text-sm font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
           >
             <span>הגשת מועמדות</span>
             <ArrowLeft className="w-4 h-4" />
@@ -100,7 +97,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10"
+            className="lg:hidden p-2 rounded-full text-[#000000] hover:bg-[#F0F4FA] transition-colors cursor-pointer"
             aria-label="תפריט"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -110,24 +107,24 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#0B0C0E] border-b border-white/10 px-6 py-4 shadow-2xl text-right">
+        <div className="lg:hidden bg-[#FFFFFF] border-b border-[#E2E8F0] px-6 py-5 text-right">
           <div className="flex flex-col gap-3">
             {navLinks.map((link) => (
               <button
                 key={link.href}
                 onClick={() => handleNavClick(link.href)}
-                className="font-google-heading text-sm font-medium text-gray-300 hover:text-white py-1.5 text-right"
+                className="font-google-heading text-sm font-medium text-[#334155] hover:text-[#000000] py-1.5 text-right cursor-pointer"
               >
                 {link.label}
               </button>
             ))}
-            <div className="pt-2 border-t border-white/10 flex flex-col gap-2">
+            <div className="pt-3 border-t border-[#E2E8F0] flex flex-col gap-2">
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
                   onOpenApply();
                 }}
-                className="w-full bg-[#3186FF] text-white py-2.5 rounded-full font-google-heading text-sm font-bold"
+                className="w-full bg-[#3186FF] hover:bg-[#000000] text-[#FFFFFF] py-2.5 rounded-full font-google-heading text-sm font-semibold transition-colors cursor-pointer"
               >
                 הגשת מועמדות לשגרירות 2026
               </button>
@@ -137,7 +134,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     setMobileMenuOpen(false);
                     onOpenSubmissions();
                   }}
-                  className="text-xs text-blue-400 py-1"
+                  className="text-xs text-[#3186FF] py-1 cursor-pointer"
                 >
                   פאנל מנהל ({submissionsCount})
                 </button>

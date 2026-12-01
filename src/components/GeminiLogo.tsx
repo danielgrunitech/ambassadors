@@ -6,7 +6,12 @@ interface GeminiLogoProps {
   showText?: boolean;
 }
 
-export const GeminiSparkle: React.FC<{ size?: number; className?: string }> = ({ size = 28, className = '' }) => (
+/* Official Flat 4-Point Gemini Sparkle Mark (for blue dividers & brand accents) */
+export const GeminiSparkleMark: React.FC<{ size?: number; fill?: string; className?: string }> = ({
+  size = 24,
+  fill = '#FFFFFF',
+  className = ''
+}) => (
   <svg
     width={size}
     height={size}
@@ -14,24 +19,42 @@ export const GeminiSparkle: React.FC<{ size?: number; className?: string }> = ({
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     className={className}
+    aria-hidden="true"
   >
-    <defs>
-      <linearGradient id="geminiSparkleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#1A73E8" />
-        <stop offset="45%" stopColor="#7C4DFF" />
-        <stop offset="80%" stopColor="#C58AF9" />
-        <stop offset="100%" stopColor="#EA4335" />
-      </linearGradient>
-    </defs>
     <path
-      d="M12 2C12.3 7.2 16.8 11.7 22 12C16.8 12.3 12.3 16.8 12 22C11.7 16.8 7.2 12.3 2 12C7.2 11.7 11.7 7.2 12 2Z"
-      fill="url(#geminiSparkleGrad)"
+      d="M12 1.5C12.35 7.2 16.8 11.65 22.5 12C16.8 12.35 12.35 16.8 12 22.5C11.65 16.8 7.2 12.35 1.5 12C7.2 11.65 11.65 7.2 12 1.5Z"
+      fill={fill}
     />
   </svg>
 );
 
+export const GeminiSparkle: React.FC<{ size?: number; className?: string }> = ({ size = 24, className = '' }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    className={className}
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id="coreGeminiSparkleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stopColor="#1558D6" />
+        <stop offset="55%" stopColor="#3186FF" />
+        <stop offset="100%" stopColor="#53A2FF" />
+      </linearGradient>
+    </defs>
+    <path
+      d="M12 2C12.3 7.2 16.8 11.7 22 12C16.8 12.3 12.3 16.8 12 22C11.7 16.8 7.2 12.3 2 12C7.2 11.7 11.7 7.2 12 2Z"
+      fill="url(#coreGeminiSparkleGrad)"
+    />
+  </svg>
+);
+
+/* Official Full-Color Google G (Preferred across all applications per Visual Identity Pages 3-5) */
 export const GoogleGIcon: React.FC<{ size?: number }> = ({ size = 20 }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+  <svg width={size} height={size} viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <path
       d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
       fill="#4285F4"
@@ -55,20 +78,17 @@ export const GeminiLogo: React.FC<GeminiLogoProps> = ({ size = 28, showText = tr
   return (
     <div className={`flex items-center gap-2.5 select-none ${className}`}>
       <div className="relative flex items-center justify-center">
-        <GeminiSparkle size={size} className="filter drop-shadow-sm transition-transform duration-300 hover:rotate-12 hover:scale-110" />
+        <GeminiSparkle size={size} />
       </div>
       {showText && (
         <div className="flex flex-col text-right">
-          <div className="flex items-center gap-1.5 font-bold tracking-tight text-gray-900 leading-none">
-            <span className="text-lg md:text-xl font-bold font-sans">Google</span>
-            <span className="text-lg md:text-xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600">
-              Gemini
-            </span>
-            <span className="text-xs font-semibold px-1.5 py-0.5 rounded-full bg-blue-100 text-blue-800 border border-blue-200">
+          <div className="flex items-center gap-1.5 font-semibold tracking-tight text-[#000000] leading-none">
+            <span className="text-lg md:text-xl font-google-heading">Google Gemini</span>
+            <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-[#F0F4FA] text-[#3186FF]">
               ישראל
             </span>
           </div>
-          <span className="text-[11px] font-medium text-gray-500 tracking-wide mt-0.5">
+          <span className="text-[11px] font-medium text-[#64748B] tracking-wide mt-0.5">
             תוכנית שגרירי סטודנטים 2026
           </span>
         </div>

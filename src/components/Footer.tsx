@@ -1,6 +1,6 @@
 import React from 'react';
 import { ArrowLeft } from 'lucide-react';
-import { GoogleGIcon } from './GeminiLogo';
+import { GoogleGIcon, GeminiSparkleMark } from './GeminiLogo';
 
 interface FooterProps {
   onOpenApply: () => void;
@@ -16,63 +16,67 @@ export const Footer: React.FC<FooterProps> = ({
   onOpenAccessibility
 }) => {
   return (
-    <footer className="bg-black border-t border-white/10 pt-16 pb-12 px-4 text-right">
+    <footer className="bg-[#000000] pt-16 pb-12 px-4 text-right">
       <div className="max-w-5xl mx-auto">
-        {/* Pre-footer Action Card */}
-        <div className="bg-gradient-to-b from-[#131722] to-[#0A0B0E] rounded-[2.5rem] p-8 md:p-12 text-center mb-12 border border-[#3186FF]/20 shadow-2xl relative overflow-hidden">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-24 bg-[#3186FF]/15 blur-2xl pointer-events-none" />
+        {/* Pre-footer Action Card — Official Core Gemini Gradient with White 4-Point Sparkle */}
+        <div className="bg-core-gemini-gradient rounded-3xl p-8 sm:p-12 md:p-14 text-center mb-12 relative overflow-hidden">
+          <div className="flex justify-center mb-5">
+            <GeminiSparkleMark size={28} fill="#FFFFFF" />
+          </div>
 
-          <h3 className="font-google-heading font-black text-2xl sm:text-4xl text-white mb-7 tracking-tight">
+          <h3 className="font-display text-3xl sm:text-5xl text-[#FFFFFF] mb-8 leading-[1.02]">
             הקמפוס שלך מחכה למובילים הבאים
           </h3>
           <button
             onClick={onOpenApply}
-            className="bg-[#3186FF] hover:bg-[#2563EB] text-white px-8 py-3.5 rounded-full font-google-heading text-base font-bold transition-all shadow-[0_10px_25px_rgba(49,134,255,0.35)] hover:shadow-[0_12px_30px_rgba(49,134,255,0.5)] inline-flex items-center gap-2 cursor-pointer active:scale-95"
+            className="bg-[#000000] hover:bg-[#FFFFFF] text-[#FFFFFF] hover:text-[#000000] px-9 py-3.5 rounded-full font-google-heading text-base font-semibold transition-colors inline-flex items-center gap-2 cursor-pointer"
           >
             <span>להגשת מועמדות</span>
             <ArrowLeft className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Footer Brand & Legal matching brand book dark mode lockup */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-google-body text-gray-400 pt-6 border-t border-white/10">
-          <div className="flex items-center gap-3">
-            <div className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center p-1 shrink-0">
-              <GoogleGIcon size={16} />
+        {/* Footer Brand & Legal — Official Dark Mode Primary Lockup (Page 3) */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-google-body text-[#94A3B8] pt-6 border-t border-white/15">
+          <div className="flex items-center gap-3 flex-wrap justify-center sm:justify-start">
+            <div className="flex items-center gap-2" dir="ltr">
+              <GoogleGIcon size={18} />
+              <span className="font-google-heading text-[#FFFFFF] font-medium text-sm">
+                Google Student Ambassador
+              </span>
             </div>
-            <span className="font-google-heading text-white font-medium">Google Student Ambassador</span>
-            <span className="text-gray-500">•</span>
-            <span className="text-gray-400">© 2026 כל הזכויות שמורות.</span>
+            <span className="text-white/30">•</span>
+            <span>© 2026 כל הזכויות שמורות.</span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-3 sm:gap-4 text-gray-400">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-3 sm:gap-4 text-[#94A3B8]">
             <button
               onClick={() => {
                 const contactEl = document.querySelector('#contact');
                 if (contactEl) contactEl.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="hover:text-white transition-colors cursor-pointer"
+              className="hover:text-[#FFFFFF] transition-colors cursor-pointer"
             >
               צור קשר
             </button>
             <span>•</span>
             <button
               onClick={onOpenAccessibility}
-              className="hover:text-white transition-colors cursor-pointer"
+              className="hover:text-[#FFFFFF] transition-colors cursor-pointer"
             >
               הצהרת נגישות
             </button>
             <span>•</span>
             <button
               onClick={onOpenPrivacy}
-              className="hover:text-white transition-colors cursor-pointer"
+              className="hover:text-[#FFFFFF] transition-colors cursor-pointer"
             >
               מדיניות פרטיות
             </button>
             <span>•</span>
             <button
               onClick={onOpenTerms}
-              className="hover:text-white transition-colors cursor-pointer"
+              className="hover:text-[#FFFFFF] transition-colors cursor-pointer"
             >
               תנאי שימוש
             </button>
