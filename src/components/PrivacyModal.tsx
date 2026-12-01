@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { X } from 'lucide-react';
+import { X, ShieldCheck } from 'lucide-react';
 
 interface PrivacyModalProps {
   isOpen: boolean;
@@ -29,22 +29,30 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
   );
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/80 overflow-y-auto">
-      <div className="bg-[#FFFFFF] w-full max-w-3xl rounded-[2px] border border-[#000000] overflow-hidden flex flex-col max-h-[90vh] text-right font-google-body text-[#000000]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto">
+      <div className="bg-[#0B0C0E] w-full max-w-3xl rounded-[2.25rem] shadow-2xl border border-white/10 overflow-hidden flex flex-col max-h-[90vh] text-right font-google-body text-white">
+        {/* Google 4-Color Accent Line */}
+        <div className="h-1.5 w-full bg-gradient-to-r from-[#4285F4] via-[#EA4335] via-[#FBBC04] to-[#34A853] shrink-0" />
+
         {/* Modal Header */}
-        <div className="bg-[#000000] text-[#FFFFFF] px-6 py-5 border-b border-black/15 flex items-center justify-between shrink-0">
-          <div>
-            <div className="text-xs font-google-body text-[#F0F4FA]/70 mb-1">
-              מפעלות המרכז הבינתחומי הרצליה בע"מ
+        <div className="bg-[#111215] px-6 py-5 border-b border-white/10 flex items-center justify-between shrink-0">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-[#131722] border border-[#3186FF]/30 flex items-center justify-center text-[#3186FF] shrink-0">
+              <ShieldCheck className="w-5 h-5" />
             </div>
-            <h3 className="font-poster text-2xl sm:text-3xl text-[#FFFFFF] leading-[0.95]">
-              מדיניות פרטיות
-            </h3>
+            <div>
+              <h3 className="font-google-heading font-black text-lg sm:text-xl text-white">
+                מדיניות פרטיות
+              </h3>
+              <p className="text-xs text-gray-400 font-google-body">
+                מפעלות המרכז הבינתחומי הרצליה בע"מ
+              </p>
+            </div>
           </div>
 
           <button
             onClick={onClose}
-            className="p-2 rounded-[2px] bg-white/10 hover:bg-[#3186FF] text-[#FFFFFF] transition-colors cursor-pointer"
+            className="p-2 rounded-full hover:bg-white/10 text-gray-400 hover:text-white transition-colors cursor-pointer"
             aria-label="סגירה"
           >
             <X className="w-5 h-5" />
@@ -52,8 +60,8 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
         </div>
 
         {/* Scrollable Policy Body */}
-        <div className="p-6 sm:p-8 overflow-y-auto flex-1 space-y-5 text-sm leading-relaxed text-[#000000] bg-[#FFFFFF]">
-          <div className="bg-[#F0F4FA] p-5 rounded-[2px] border border-black/15 space-y-3">
+        <div className="p-6 sm:p-8 overflow-y-auto flex-1 space-y-5 text-sm leading-relaxed text-gray-300">
+          <div className="bg-[#111215] p-5 rounded-2xl border border-white/10 space-y-3">
             <p>
               מפעלות המרכז הבינתחומי הרצליה בע"מ (להלן: "מפעלות", "אנו") מחויבת להגן על פרטיות משתמשי אתר האינטרנט של מפעלות בכתובת{' '}
               <a href="https://www.runi.ac.il/schools/high-tech/" target="_blank" rel="noreferrer" className="text-[#3186FF] underline">
@@ -76,8 +84,8 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
             </p>
           </div>
 
-          <div className="bg-[#F0F4FA] p-5 rounded-[2px] border border-black/15 space-y-3">
-            <h4 className="font-google-heading font-bold text-[#000000] text-base">הגדרות ופרשנות:</h4>
+          <div className="bg-[#111215] p-5 rounded-2xl border border-white/10 space-y-3">
+            <h4 className="font-google-heading font-bold text-white text-base">הגדרות ופרשנות:</h4>
             <p>
               <strong>"מידע אישי"</strong> – נתון הנוגע לאדם מזוהה או שניתן לזהותו במאמץ סביר, במישרין או בעקיפין. זהו המידע שאתה מוסר ביודעין, בהסכמתך, לטובת קבלת מידע ועבור השירותים.
             </p>
@@ -92,8 +100,8 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
             </p>
           </div>
 
-          <div className="bg-[#F0F4FA] p-5 rounded-[2px] border border-black/15 space-y-3">
-            <h4 className="font-google-heading font-bold text-[#000000] text-base">כללי:</h4>
+          <div className="bg-[#111215] p-5 rounded-2xl border border-white/10 space-y-3">
+            <h4 className="font-google-heading font-bold text-white text-base">כללי:</h4>
             <p>
               היקף מדיניות פרטיות זו מוגבל רק למידע שנאסף באמצעות השימוש שאתה עושה באתר (בין שהשימוש כאמור הוא באמצעות כל מחשב בו נעשה שימוש כדי לקבל גישה לשירותי האתר, לרבות ללא הגבלה, מחשב נייח, מחשב נייד, טלפון נייד או כל מכשיר אלקטרוני אחר).
             </p>
@@ -111,8 +119,8 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
             </p>
           </div>
 
-          <div className="bg-[#F0F4FA] p-5 rounded-[2px] border border-black/15 space-y-3">
-            <h4 className="font-google-heading font-bold text-[#000000] text-base">כיצד אנו אוספים מידע אישי ממך?</h4>
+          <div className="bg-[#111215] p-5 rounded-2xl border border-white/10 space-y-3">
+            <h4 className="font-google-heading font-bold text-white text-base">כיצד אנו אוספים מידע אישי ממך?</h4>
             <p>
               מידע אישי עשוי להיאסף במספר דרכים באתר, ובאמצעות תכתובות הדואר, כפי שיפורט להלן. ייתכן שיתווספו דרכים נוספות או ששירותים מסוימים לא יהיו רלוונטיים עוד. להלן פירוט של הדרכים המרכזיות לאיסוף מידע באתר או במסגרת השירותים.
             </p>
@@ -131,7 +139,7 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
               </a>{' '}
               ("שאלון מועמדות") בו נאסוף את המידע הבא:
             </p>
-            <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-[#000000]">
+            <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-gray-300">
               <li><strong>רקע אישי:</strong> כגון שם מלא, כתובת דואר אלקטרוני, טלפון נייד, האם אתה אזרח ישראלי, מספר תעודת זהות, מגדר, תאריך לידה, ארץ לידה, ארץ מגורים נוכחית, עיר, מסמך קורות חיים, פרופיל לינקדין, ידע בשפות וכו'.</li>
               <li><strong>רקע אקדמי:</strong> כגון מספר יחידות בגרות במתמטיקה ובשפה האנגלית, האם נבחנת במבחן פסיכומטרי, תארים אקדמיים, קורסים מקצועיים, קורסי אונליין שבהם השתתפת וכו'.</li>
               <li><strong>רקע מקצועי:</strong> כגון דירוג הידע שלך בתחומים טכנולוגיים מסוימים, רקע תעסוקתי, ציפיות תעסוקתיות וכו'.</li>
@@ -142,7 +150,7 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
             <p className="pt-2">
               <strong>טופס בחינת זכאות למלגה:</strong> אם הנך מעוניין בקבלת מלגה וסבור כי על סמך נתוניך האישיים אתה זכאי לקבל מלגה, תידרש למלא טופס בקשת מלגה ולצרף מסמכים נוספים באמצעותם נאסוף את המידע הבא:
             </p>
-            <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-[#000000]">
+            <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-gray-300">
               <li><strong>רקע אישי:</strong> כגון שם מלא, כתובת מגוריך, כתובת דואר אלקטרוני וטלפון נייד.</li>
               <li><strong>רקע סוציו-אקונומי:</strong> כגון סטטוס משפחתי של הוריך, מספר אחים ואחיות קטינים מתחת לגיל 21, פירוט ההכנסות שלך, סכום יתרת תנועות עו"ש, סכום קצבה, תלושי משכורת של כל אחד מהוריך, סטטוס מגורים (שכירות או בעלות בדירה), סטטוס מגורי הוריך (שכירות או בעלות בדירה), ככל שהנך נשוי – תידרש להנפקת מידע אודות בן/בת הזוג, האם קיים רכב ברשותך, האם קיימת בבעלותך דירה וכו'.</li>
               <li><strong>צירוף מסמכים משלימים:</strong> כגון דו"ח תנועות עו"ש מחשבון הבנק שלך, תלושי שכר שלך ושל הוריך, דו"ח שומה (לעצמאים), אישור בלתי מועסק, חוות דעת ארגון מלווה וכו'.</li>
@@ -153,10 +161,10 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
             </p>
           </div>
 
-          <div className="bg-[#F0F4FA] p-5 rounded-[2px] border border-black/15 space-y-3">
-            <h4 className="font-google-heading font-bold text-[#000000] text-base">מטרות האיסוף והשימוש במידע:</h4>
+          <div className="bg-[#111215] p-5 rounded-2xl border border-white/10 space-y-3">
+            <h4 className="font-google-heading font-bold text-white text-base">מטרות האיסוף והשימוש במידע:</h4>
             <p>אנחנו עשויים להשתמש במידע האישי שלך למטרות הבאות:</p>
-            <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-[#000000]">
+            <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-gray-300">
               <li>לצורך אספקת שירותי האתר, ניהולו, תחזוקתו, פתרון בעיות טכניות, אימות זהות המשתמש ומניעת פעילות בלתי-מורשית, שיפור חוויית השימוש, השירותים והתכנים המוצעים באתר, הבטחת תפעול תקין של השירות, וכן לצורך יצירת קשר איתך, בהתאם לצורך.</li>
               <li>לצורך מתן שירותי מפעלות, לרבות בדיקת בקשותיך, מועמדותך ללימודים במפעלות ועוד.</li>
               <li>לצורך שיווק ופרסום שירותי מפעלות, כדי להתאים את התכנים שיוצגו בעת הביקור באתר לתחומי ההתעניינות שלך. המידע שישמש את מפעלות יהיה בעיקרו מידע סטטיסטי, שאינו מזהה אישית.</li>
@@ -164,8 +172,8 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
             </ul>
           </div>
 
-          <div className="bg-[#F0F4FA] p-5 rounded-[2px] border border-black/15 space-y-3">
-            <h4 className="font-google-heading font-bold text-[#000000] text-base">מסירת המידע האישי לצדדים שלישיים:</h4>
+          <div className="bg-[#111215] p-5 rounded-2xl border border-white/10 space-y-3">
+            <h4 className="font-google-heading font-bold text-white text-base">מסירת המידע האישי לצדדים שלישיים:</h4>
             <p>מפעלות לא תעביר לצדדים שלישיים את המידע האישי שלך אלא במקרים המפורטים להלן:</p>
             <p>
               אנו רשאים לשתף מידע אישי עם צדדים שלישיים אמינים המסייעים לנו בתפעול האתר, בניהול עסקינו או באספקת שירותי האתר. צדדים שלישיים אלה רשאים להשתמש במידע האישי שלך רק במידה הנדרשת לביצוע השירותים שהם מספקים עבורנו, והם מחויבים לנקוט באמצעי אבטחה התואמים את הדין לצורך שמירה על סודיות והגנה על המידע האישי שלך. בין היתר, אנחנו עשויים לשתף במידע אישי עם אוניברסיטת רייכמן ועם חברות התוכנית.
@@ -184,10 +192,10 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
             </p>
           </div>
 
-          <div className="bg-[#F0F4FA] p-5 rounded-[2px] border border-black/15 space-y-3">
-            <h4 className="font-google-heading font-bold text-[#000000] text-base">זכויות נושאי מידע:</h4>
+          <div className="bg-[#111215] p-5 rounded-2xl border border-white/10 space-y-3">
+            <h4 className="font-google-heading font-bold text-white text-base">זכויות נושאי מידע:</h4>
             <p>מפעלות מכבדת את פרטיותך ואת שליטתך על המידע האישי שלך. בהתאם לחוק הגנת הפרטיות, זכויותיך לעניין המידע האישי שלך הנמצא במאגר המידע של מפעלות הן כדלקמן:</p>
-            <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-[#000000]">
+            <ul className="list-disc list-inside space-y-1.5 text-xs sm:text-sm text-gray-300">
               <li>הנך רשאי לבקש לעיין במידע האישי אודותיך שמצוי אצלנו.</li>
               <li>הנך רשאי לבקש את תיקון ו/או מחיקת המידע האישי אודותיך, אם מצאת כי המידע האישי איננו נכון ו/או אינו מעודכן.</li>
               <li>אם הנך מעוניין שלא לקבל דיוור שיווקי, הנך רשאי בכל עת לבקש את הסרתך מרשימת הדיוור באמצעות אפשרות ה"הסרה" בהודעה השיווקית אשר תישלח ו/או בהתאם להוראות אחרות אשר יופיעו בדיוור שיתקבל.</li>
@@ -200,8 +208,8 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
             </p>
           </div>
 
-          <div className="bg-[#F0F4FA] p-5 rounded-[2px] border border-black/15 space-y-3">
-            <h4 className="font-google-heading font-bold text-[#000000] text-base">משך שמירת המידע האישי:</h4>
+          <div className="bg-[#111215] p-5 rounded-2xl border border-white/10 space-y-3">
+            <h4 className="font-google-heading font-bold text-white text-base">משך שמירת המידע האישי:</h4>
             <p>
               מפעלות תשמור את המידע האישי שלך רק לפרק הזמן הנדרש למטרות שלשמן הוא מעובד ובהתאם לדרישות הדין החל. אנו נבחן מעת לעת את המידע האישי שבידינו, ואם נמצא כי אין צורך משפטי או עסקי להמשיך ולשמור אותו – נמחק אותו באופן מאובטח או, במקרים מסוימים, נהפוך אותו לאנונימי.
             </p>
@@ -210,8 +218,8 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
             </p>
           </div>
 
-          <div className="bg-[#F0F4FA] p-5 rounded-[2px] border border-black/15 space-y-3">
-            <h4 className="font-google-heading font-bold text-[#000000] text-base">אבטחת מידע:</h4>
+          <div className="bg-[#111215] p-5 rounded-2xl border border-white/10 space-y-3">
+            <h4 className="font-google-heading font-bold text-white text-base">אבטחת מידע:</h4>
             <p>
               מפעלות נוקטת באמצעי אבטחה מקובלים על מנת לשמור על סודיות המידע של המשתמשים, להגן על פרטיותם ולצמצם את הסיכון לחדירה ולשימושים בלתי מורשים במידע אישי. עם זאת, לא ניתן להבטיח הגנה מוחלטת וייתכנו פריצות אבטחה וחדירות למערכות אשר הינן מעבר לשליטתה הסבירה של מפעלות.
             </p>
@@ -226,8 +234,8 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
             </p>
           </div>
 
-          <div className="bg-[#F0F4FA] p-5 rounded-[2px] border border-black/15 space-y-3">
-            <h4 className="font-google-heading font-bold text-[#000000] text-base">שימוש בעוגיות וכלי ניטור:</h4>
+          <div className="bg-[#111215] p-5 rounded-2xl border border-white/10 space-y-3">
+            <h4 className="font-google-heading font-bold text-white text-base">שימוש בעוגיות וכלי ניטור:</h4>
             <p>
               אנו עשויים לעשות שימוש בקובצי Cookies או בכלי ניטור אחרים לצורך תפעולו השוטף והתקין של האתר, ובכלל זה לשם איסוף נתונים סטטיסטיים על השימוש באתר, אימות פרטים, התאמת האתר להעדפותיך האישיות, התאמת מערך הפרסומות באתר להעדפותיך, ושיפור רמת אבטחת המידע.
             </p>
@@ -236,29 +244,29 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
             </p>
           </div>
 
-          <div className="bg-[#F0F4FA] p-5 rounded-[2px] border border-black/15 space-y-3">
-            <h4 className="font-google-heading font-bold text-[#000000] text-base">קישורים לאתרי אינטרנט אחרים:</h4>
+          <div className="bg-[#111215] p-5 rounded-2xl border border-white/10 space-y-3">
+            <h4 className="font-google-heading font-bold text-white text-base">קישורים לאתרי אינטרנט אחרים:</h4>
             <p>
               האתר עשוי לכלול קישורים והפניות לאתרים אחרים, שהינם בבעלות ו/או הפעלה של צדדים שלישיים, וכן קישורים למדיות חברתיות. חשוב להבהיר כי מדיניות פרטיות זו אינה חלה על אתרים אלה וכל שימוש על ידך בהם כפוף למדיניות הפרטיות שלהם.
             </p>
           </div>
 
-          <div className="bg-[#F0F4FA] p-5 rounded-[2px] border border-black/15 space-y-3">
-            <h4 className="font-google-heading font-bold text-[#000000] text-base">שאלות בנוגע למדיניות הפרטיות שלנו:</h4>
+          <div className="bg-[#111215] p-5 rounded-2xl border border-white/10 space-y-3">
+            <h4 className="font-google-heading font-bold text-white text-base">שאלות בנוגע למדיניות הפרטיות שלנו:</h4>
             <p>
               אם יש לך שאלות כלשהן לגבי מדיניות פרטיות זו או הנוהגים המתוארים לעיל, אתה תמיד מוזמן לפנות אלינו בכתובת {emailLink}.
             </p>
           </div>
 
-          <div className="bg-[#F0F4FA] p-5 rounded-[2px] border border-black/15 space-y-3">
-            <h4 className="font-google-heading font-bold text-[#000000] text-base">עדכונים ושינויים במדיניות הפרטיות שלנו:</h4>
+          <div className="bg-[#111215] p-5 rounded-2xl border border-white/10 space-y-3">
+            <h4 className="font-google-heading font-bold text-white text-base">עדכונים ושינויים במדיניות הפרטיות שלנו:</h4>
             <p>
               אנו שומרים לעצמנו את הזכות לעדכן את מדיניות הפרטיות מעת לעת. הגרסה העדכנית ביותר תהיה הגרסה המחייבת בנוגע לאופן השימוש במידע האישי והלא-אישי שלך. אם נקבע, לפי שיקול דעתנו הבלעדי, כי השינויים במדיניות מהותיים, נפרסם על כך הודעה באתר. עם זאת, איננו מחויבים להודיע על שינויים שאינם מהותיים, ולפיכך אנו ממליצים למשתמשים לעיין במדיניות הפרטיות באופן תקופתי כדי להישאר מעודכנים בתנאיה המחייבים.
             </p>
           </div>
 
-          <div className="bg-[#F0F4FA] p-5 rounded-[2px] border border-black/15 space-y-3">
-            <h4 className="font-google-heading font-bold text-[#000000] text-base">יצירת קשר:</h4>
+          <div className="bg-[#111215] p-5 rounded-2xl border border-white/10 space-y-3">
+            <h4 className="font-google-heading font-bold text-white text-base">יצירת קשר:</h4>
             <p>
               אם יש לך שאלות בנוגע למדיניות הפרטיות או בנוגע לכל נושא אחר בעניין שירותי האתר, אנא צור עימנו קשר בכתובת הדוא"ל {emailLink} או באמצעות דרכי יצירת הקשר המופיעים באתרים.
             </p>
@@ -266,13 +274,13 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
         </div>
 
         {/* Modal Footer */}
-        <div className="bg-[#F0F4FA] px-6 py-4 border-t border-black/15 flex items-center justify-between shrink-0">
-          <span className="text-xs text-[#64748B]">
+        <div className="bg-[#111215] px-6 py-4 border-t border-white/10 flex items-center justify-between shrink-0">
+          <span className="text-xs text-gray-500">
             דף זה עודכן באוגוסט 2025.
           </span>
           <button
             onClick={onClose}
-            className="bg-[#000000] hover:bg-[#3186FF] text-[#FFFFFF] px-6 py-2 rounded-[2px] font-google-heading text-xs font-bold transition-colors cursor-pointer"
+            className="bg-[#3186FF] hover:bg-[#2563EB] text-white px-6 py-2 rounded-full font-google-heading text-xs font-bold transition-all cursor-pointer active:scale-95"
           >
             סגור
           </button>
