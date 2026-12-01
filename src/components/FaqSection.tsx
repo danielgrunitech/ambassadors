@@ -19,24 +19,23 @@ export const FaqSection: React.FC = () => {
     : FAQ_ITEMS.filter(f => f.category === selectedCategory);
 
   return (
-    <section id="faq" className="bg-[#F0F4FA] py-20 md:py-28 px-4 relative z-10">
+    <section id="faq" className="py-16 md:py-20 px-4 relative z-10">
       <div className="max-w-4xl mx-auto text-right">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <div className="font-google-heading text-xs font-medium uppercase tracking-widest text-[#64748B] mb-3">
-            FREQUENTLY ASKED QUESTIONS
-          </div>
-          <h2 className="font-display text-4xl md:text-5xl lg:text-6xl mb-4 text-[#000000] leading-[1.02]">
+          <h2 className="font-google-heading font-black text-3xl md:text-4xl mb-3 text-white leading-tight">
             שאלות נפוצות{' '}
-            <span className="text-[#3186FF]">(FAQ)</span>
+            <span style={{ backgroundImage: "linear-gradient(to right, #4285F4, #EA4335, #FBBC04, #34A853)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+              (FAQ)
+            </span>
           </h2>
-          <p className="font-google-body text-[#475569] text-base sm:text-lg">
+          <p className="font-google-body text-gray-400 text-base">
             כל מה שחשוב לדעת על תוכנית שגרירי Google Gemini בישראל
           </p>
         </div>
 
         {/* Categories Bar */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
           {categories.map((cat) => (
             <button
               key={cat.id}
@@ -44,10 +43,10 @@ export const FaqSection: React.FC = () => {
                 setSelectedCategory(cat.id);
                 setOpenIndex(null);
               }}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-google-heading font-semibold transition-colors cursor-pointer border ${
+              className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-google-heading font-semibold transition-all cursor-pointer ${
                 selectedCategory === cat.id
-                  ? 'bg-[#000000] text-[#FFFFFF] border-[#000000]'
-                  : 'bg-[#FFFFFF] text-[#334155] border-[#DCE4F0] hover:border-[#000000] hover:text-[#000000]'
+                  ? 'bg-[#3186FF] text-white shadow-md'
+                  : 'bg-[#131722] text-gray-300 border border-white/10 hover:border-white/20'
               }`}
             >
               {cat.label}
@@ -62,22 +61,22 @@ export const FaqSection: React.FC = () => {
             return (
               <div
                 key={index}
-                className="bg-[#FFFFFF] rounded-2xl border border-[#DCE4F0] overflow-hidden"
+                className="bg-[#111215] rounded-2xl border border-white/10 overflow-hidden shadow-xl transition-all"
               >
                 <button
                   onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="w-full p-5 sm:p-6 text-right flex items-center justify-between gap-4 font-google-heading font-semibold text-base sm:text-lg text-[#000000] hover:text-[#3186FF] transition-colors cursor-pointer"
+                  className="w-full p-5 sm:p-6 text-right flex items-center justify-between gap-4 font-google-heading font-bold text-base sm:text-lg text-white hover:text-[#3186FF] transition-colors cursor-pointer"
                 >
                   <span>{faq.question}</span>
                   <ChevronDown
-                    className={`w-5 h-5 text-[#64748B] shrink-0 transition-transform duration-200 ${
+                    className={`w-5 h-5 text-gray-400 shrink-0 transition-transform duration-200 ${
                       isOpen ? 'transform rotate-180 text-[#3186FF]' : ''
                     }`}
                   />
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 sm:px-6 pb-6 pt-4 font-google-body text-[#334155] text-sm sm:text-base leading-relaxed border-t border-[#E2E8F0]">
+                  <div className="px-5 sm:px-6 pb-6 pt-2 font-google-body text-gray-300 text-sm sm:text-base leading-relaxed border-t border-white/10">
                     {faq.answer}
                   </div>
                 )}

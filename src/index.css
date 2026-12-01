@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Google Sans Flex - Variable Font for Display Headlines */
+/* Google Sans Flex - Variable Font for Titles / Headers */
 @font-face {
   font-family: 'Google Sans Flex';
   font-style: normal;
@@ -25,7 +25,7 @@
        url('/fonts/google-sans-flex-latin-wght-normal.woff2') format('woff2-variations');
 }
 
-/* Google Sans for Card Headings & UI */
+/* Google Sans */
 @font-face {
   font-family: 'Google Sans';
   font-style: normal;
@@ -39,50 +39,43 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #FFFFFF;
+    background-color: #000000;
   }
-
+  
   body {
-    font-family: 'Google Sans Regular', 'Google Sans', 'Heebo', 'Assistant', sans-serif;
-    color: #000000;
-    background-color: #FFFFFF;
+    font-family: 'Google Sans Regular', 'Google Sans', 'Heebo', 'Rubik', 'Assistant', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #FFFFFF;
+    background-color: #000000;
   }
 }
 
-/* Official YMC Visual Identity — Display Headline (Page 10: Width 47, Weight 700, Optical Size 144, Line Height 88%) */
-.font-display {
-  font-family: 'Google Sans Flex', 'Heebo', sans-serif;
-  font-variation-settings: 'wdth' 47, 'wght' 700, 'GRAD' 0, 'ROND' 0, 'opsz' 144;
-  font-weight: 700;
-  line-height: 0.92;
-  letter-spacing: -0.015em;
+/* Subtle dark grid pattern inspired by Google Brand Book */
+.gemini-dark-grid {
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
 }
 
-/* Official Core Gemini Gradient (Page 8, 17, 33, 68: Deep Royal Blue -> Signature #3186FF -> Bright Sky Blue) */
-.bg-core-gemini-gradient {
-  background: linear-gradient(115deg, #1558D6 0%, #3186FF 52%, #53A2FF 100%);
+/* Google Quad Color Gradient Text */
+.text-google-quad {
+  background: linear-gradient(to right, #4285F4, #EA4335, #FBBC04, #34A853);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-/* Subtle Hero Core Gemini Blue Arc inspired by Page 33 Cover Slide */
-.hero-gemini-surface {
-  background-color: #000000;
-  background-image:
-    radial-gradient(ellipse 80% 55% at 50% 108%, rgba(49, 134, 255, 0.45) 0%, rgba(21, 88, 214, 0.18) 45%, rgba(0, 0, 0, 0) 75%),
-    radial-gradient(ellipse 50% 35% at 50% -10%, rgba(49, 134, 255, 0.22) 0%, rgba(0, 0, 0, 0) 70%);
-}
-
-/* Clean Scrollbar matching Pure White / Gemini White palette */
+/* Custom Scrollbar (Dark Mode) */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #F0F4FA;
+  background: #0A0A0C;
 }
 ::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
-  border-radius: 9999px;
+  background: #23252B;
+  border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3186FF;
+  background: #343740;
 }
