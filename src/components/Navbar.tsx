@@ -35,25 +35,16 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 bg-black/90 backdrop-blur-md z-50 border-b border-white/10 transition-all">
-      {/* Google 4-Color Accent Line */}
-      <div className="h-0.5 w-full bg-gradient-to-r from-[#4285F4] via-[#EA4335] via-[#FBBC04] to-[#34A853]" />
-
+    <nav className="fixed top-0 left-0 right-0 bg-black z-50 border-b border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        {/* Brand Logo - Official Dark Mode Lockup (Page 3 & 4 of brand book) */}
-        <div className="flex items-center gap-3">
-          <a href="#" className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 rounded-full bg-white/10 border border-white/15 flex items-center justify-center p-1.5 shrink-0 group-hover:scale-105 transition-transform">
-              <GoogleGIcon size={20} />
-            </div>
-            <span className="font-google-heading font-semibold text-white text-base sm:text-lg tracking-tight">
+        {/* Brand Logo */}
+        <div className="flex items-center">
+          <a href="#" className="flex items-center gap-2.5" dir="ltr">
+            <GoogleGIcon size={20} />
+            <span className="font-google-body font-medium text-white text-base tracking-normal">
               Google Student Ambassadors
             </span>
           </a>
-          <span className="bg-[#131722] text-[#3186FF] text-xs font-semibold px-2.5 py-0.5 rounded-full border border-[#3186FF]/30 hidden sm:inline-flex items-center gap-1">
-            <span>✦</span>
-            <span>ישראל</span>
-          </span>
         </div>
 
         {/* Desktop Nav Links */}
@@ -62,7 +53,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               key={link.href}
               onClick={() => handleNavClick(link.href)}
-              className="font-google-heading text-sm font-medium text-gray-300 hover:text-white transition-colors cursor-pointer"
+              className="font-google-body text-sm font-normal text-gray-300 hover:text-white transition-colors cursor-pointer"
             >
               {link.label}
             </button>
@@ -90,7 +81,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Primary CTA Button */}
           <button
             onClick={onOpenApply}
-            className="bg-[#3186FF] hover:bg-[#2563EB] text-white px-5 sm:px-6 py-2 rounded-full font-google-heading text-sm font-bold transition-all inline-flex items-center gap-2 shadow-sm hover:shadow-[#3186FF]/30 active:scale-95 cursor-pointer"
+            className="bg-[#3186FF] hover:bg-[#2563EB] text-white px-5 py-2 rounded-full font-google-body text-sm font-medium transition-colors inline-flex items-center gap-2 cursor-pointer"
           >
             <span>הגשת מועמדות</span>
             <ArrowLeft className="w-4 h-4" />

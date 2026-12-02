@@ -17,7 +17,7 @@ export const PersonaCards: React.FC = () => {
 
           {/* 2x2 Persona Cards Grid */}
           <div className="grid sm:grid-cols-2 gap-6 relative">
-            {/* Card 1: The AI Enthusiast */}
+            {/* Card 1 */}
             <div className="bg-[#131722] p-8 rounded-3xl shadow-xl border border-[#3186FF]/30 relative z-10 transition-transform duration-200 hover:-translate-y-1">
               <img
                 src="/smile-dark-emoticon.png"
@@ -25,24 +25,24 @@ export const PersonaCards: React.FC = () => {
                 className="absolute -top-16 left-4 md:-top-20 md:left-8 w-20 h-20 md:w-28 md:h-28 z-20 drop-shadow-2xl transform -rotate-12 hidden md:block object-contain pointer-events-none"
               />
               <h3 className="font-google-heading font-bold text-2xl mb-4 text-white leading-tight">
-                The AI Enthusiast
+                חובבי ויוצרי ה-AI
               </h3>
               <p className="font-google-body text-gray-300 text-sm sm:text-base leading-relaxed">
                 סקרנים ויוזמים שאוהבים לבנות, לחקור ולשלב כלי AI מתקדמים ככלי עוצמתי לעשייה עוד לפני כולם.
               </p>
             </div>
 
-            {/* Card 2: The Creative Thinker */}
+            {/* Card 2 */}
             <div className="bg-[#181512] p-8 rounded-3xl shadow-xl border border-amber-500/30 relative z-10 transition-transform duration-200 hover:-translate-y-1">
               <h3 className="font-google-heading font-bold text-2xl mb-4 text-white leading-tight">
-                The Creative Thinker
+                החושבים היצירתיים
               </h3>
               <p className="font-google-body text-gray-300 text-sm sm:text-base leading-relaxed">
                 רואים הזדמנויות במקום שאחרים רואים מגבלות, מעלים רעיונות שאנשים לא ידעו שהם צריכים, ולא עוקבים אחרי טרנדים אלא מתחילים אותם.
               </p>
             </div>
 
-            {/* Card 3: The Communicator */}
+            {/* Card 3 */}
             <div className="bg-[#111A14] p-8 rounded-3xl shadow-xl border border-emerald-500/30 relative z-10 transition-transform duration-200 hover:-translate-y-1">
               <img
                 src="/speaker-emoticon.png"
@@ -50,17 +50,17 @@ export const PersonaCards: React.FC = () => {
                 className="absolute -bottom-16 -right-12 md:-right-16 w-32 h-32 md:w-36 md:h-36 z-20 drop-shadow-2xl transform rotate-12 hidden md:block object-contain pointer-events-none"
               />
               <h3 className="font-google-heading font-bold text-2xl mb-4 text-white leading-tight">
-                The Communicator
+                יוצרי התוכן והמחברים
               </h3>
               <p className="font-google-body text-gray-300 text-sm sm:text-base leading-relaxed">
                 יוצרים תוכן סוחף ברשתות, חולקים טיפים והדרכות כמעט כמו Influencer בקמפוס, והופכים רעיונות מורכבים לפשוטים ונגישים שמחברים בין אנשים.
               </p>
             </div>
 
-            {/* Card 4: The Impact Maker */}
+            {/* Card 4 */}
             <div className="bg-[#181320] p-8 rounded-3xl shadow-xl border border-purple-500/30 relative z-10 transition-transform duration-200 hover:-translate-y-1">
               <h3 className="font-google-heading font-bold text-2xl mb-4 text-white leading-tight">
-                The Impact Maker
+                יוצרי האימפקט
               </h3>
               <p className="font-google-body text-gray-300 text-sm sm:text-base leading-relaxed">
                 יוזמים ולא רק משתתפים, משפרים ומקדמים דברים, ורוצים להשאיר את הקמפוס טוב יותר ממה שמצאו אותו.
