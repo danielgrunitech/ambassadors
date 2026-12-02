@@ -68,14 +68,8 @@ export const RewardsSection: React.FC = () => {
 
       <div className="max-w-6xl mx-auto relative">
         {/* Section Header with Flawless BiDi Formatting & Google Sans Flex */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-gray-200 text-xs font-google-heading font-semibold shadow-xs mb-5 backdrop-blur-md">
-            <span>עמודי התווך של התוכנית</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#4285F4] shadow-[0_0_6px_#4285F4]" />
-            <span className="text-gray-400">ספרינט סמסטר ב' 2027</span>
-          </div>
-
-          <h2 className="font-google-heading font-black text-4xl sm:text-5xl md:text-6xl text-white mb-5 tracking-tight leading-[1.15]">
+        <div className="text-center max-w-3xl mx-auto mb-12">
+          <h2 className="font-google-heading font-black text-4xl sm:text-5xl md:text-6xl text-white tracking-tight leading-[1.15]">
             <span>מה תקבלו כשגרירי </span>
             <bdi dir="ltr" className="inline-block whitespace-nowrap">
               <span className="text-white">Google </span>
@@ -85,10 +79,6 @@ export const RewardsSection: React.FC = () => {
               <span className="text-white">?</span>
             </bdi>
           </h2>
-
-          <p className="font-google-body text-gray-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto font-normal">
-            ספרינט ממוקד של 15 שבועות שמכין אתכם בול בזמן למשרות הקיץ: מנוי Gemini Pro, 5 מפגשי מאסטר-קלאס (מסלולי Tech ו-Non-Tech), עבודה בצוותי קמפוס (Pods), טייטל רשמי ל-LinkedIn ותעודת הוקרה מ-Google.
-          </p>
         </div>
 
         {/* 4 Core Benefits Grid - Redesigned Obsidian Glass Surfaces */}
@@ -181,30 +171,6 @@ export const RewardsSection: React.FC = () => {
               </div>
             );
           })}
-        </div>
-
-        {/* Bottom Banner: Learning & Campus Focus - Redesigned Studio Ribbon */}
-        <div className="mt-12 relative bg-gradient-to-b from-[#101218]/95 via-[#0A0B10]/95 to-[#040507] rounded-[2.25rem] p-8 sm:p-10 border border-white/[0.12] shadow-2xl flex flex-col md:flex-row items-center justify-between gap-6 overflow-hidden">
-          <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none" />
-          <div className="absolute -left-12 -bottom-12 w-48 h-48 bg-[#4285F4]/10 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="space-y-2 text-center md:text-right relative z-10">
-            <h4 className="font-google-heading font-black text-xl sm:text-2xl text-white tracking-tight">
-              למידה מעשית, נטוורקינג ומנהיגות בקמפוס
-            </h4>
-            <p className="font-google-body text-sm sm:text-base text-gray-300 max-w-2xl leading-relaxed font-normal">
-              התוכנית מיועדת לסטודנטים שרוצים להשאיר חותם: לרכוש ידע מתקדם ישירות מחוקרי ומהנדסי Google, לבנות כלים עם Gemini API, ולהוביל קהילה טכנולוגית במוסד הלימודים.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3 shrink-0 relative z-10">
-            <div className="px-4 py-2 rounded-full bg-white/[0.05] text-[#4285F4] font-google-heading font-extrabold text-xs sm:text-sm border border-[#4285F4]/30 shadow-xs">
-              ללא עלות
-            </div>
-            <div className="px-4 py-2 rounded-full bg-white/[0.05] text-[#34A853] font-google-heading font-extrabold text-xs sm:text-sm border border-[#34A853]/30 shadow-xs">
-              הסמכה רשמית
-            </div>
-          </div>
         </div>
       </div>
     </section>
