@@ -3,7 +3,6 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { MissionBanner } from './components/MissionBanner';
 import { PersonaCards } from './components/PersonaCards';
-import { Eligibility } from './components/Eligibility';
 import { RewardsSection } from './components/RewardsSection';
 import { ProgramTimeline } from './components/ProgramTimeline';
 import { FaqSection } from './components/FaqSection';
@@ -59,7 +58,6 @@ export const App: React.FC = () => {
           <PersonaCards onOpenApply={() => setIsApplyOpen(true)} />
           <RewardsSection />
           <ProgramTimeline />
-          <Eligibility />
           <FaqSection />
           <ContactSection
             onOpenAccessibility={() => setIsAccessibilityOpen(true)}

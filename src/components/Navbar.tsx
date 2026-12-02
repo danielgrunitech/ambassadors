@@ -22,7 +22,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     { label: 'למי זה מתאים?', href: '#personas' },
     { label: 'מה מקבלים?', href: '#benefits' },
     { label: 'שלבי התוכנית', href: '#timeline' },
-    { label: 'תנאי סף', href: '#eligibility' },
     { label: 'שאלות נפוצות', href: '#faq' },
     { label: 'צור קשר', href: '#contact' },
   ];
