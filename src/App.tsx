@@ -55,7 +55,7 @@ export const App: React.FC = () => {
         <main className="flex-1">
           <Hero onOpenApply={() => setIsApplyOpen(true)} />
           <MissionBanner />
-          <PersonaCards onOpenApply={() => setIsApplyOpen(true)} />
+          <PersonaCards />
           <RewardsSection />
           <ProgramTimeline />
           <FaqSection />
