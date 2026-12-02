@@ -9,7 +9,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   onOpenAccessibility
 }) => {
   return (
-    <section id="contact" className="py-16 md:py-20 px-4 relative z-10 text-right">
+    <section id="contact" className="py-10 md:py-14 px-4 relative z-10 text-right">
       <div className="max-w-5xl mx-auto">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">

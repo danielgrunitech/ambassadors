@@ -2,7 +2,7 @@ import React from 'react';
 
 export const PersonaCards: React.FC = () => {
   return (
-    <section id="personas" className="pt-14 pb-10 md:pt-20 md:pb-12 px-4 relative z-10">
+    <section id="personas" className="py-10 md:py-12 px-4 relative z-10">
       <div className="max-w-6xl mx-auto">
         <div className="grid lg:grid-cols-[1fr_2.5fr] gap-8 lg:gap-14 items-center relative z-10 text-right">
           {/* Header Column */}

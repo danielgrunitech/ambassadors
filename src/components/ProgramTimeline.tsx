@@ -16,7 +16,7 @@ export const ProgramTimeline: React.FC = () => {
   ];
 
   return (
-    <section id="timeline" className="py-16 md:py-24 px-4 relative z-10">
+    <section id="timeline" className="py-10 md:py-12 px-4 relative z-10">
       <div className="max-w-6xl mx-auto text-right">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">

@@ -62,7 +62,7 @@ export const RewardsSection: React.FC = () => {
   };
 
   return (
-    <section id="benefits" className="pt-12 pb-24 px-4 relative z-10 text-right">
+    <section id="benefits" className="py-10 md:py-12 px-4 relative z-10 text-right">
       {/* Target anchor for backwards compatibility if linked via #rewards */}
       <div id="rewards" className="absolute -top-20" />
 

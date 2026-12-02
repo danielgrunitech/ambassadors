@@ -16,7 +16,7 @@ export const Footer: React.FC<FooterProps> = ({
   onOpenAccessibility
 }) => {
   return (
-    <footer className="bg-black border-t border-white/10 pt-16 pb-12 px-4 text-right">
+    <footer className="bg-black border-t border-white/10 pt-12 pb-12 px-4 text-right">
       <div className="max-w-5xl mx-auto">
         {/* Pre-footer Action Card */}
         <div className="bg-gradient-to-b from-[#131722] to-[#0A0B0E] rounded-[2.5rem] p-8 md:p-12 text-center mb-12 border border-[#3186FF]/20 shadow-2xl relative overflow-hidden">

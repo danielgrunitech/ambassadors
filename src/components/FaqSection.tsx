@@ -19,7 +19,7 @@ export const FaqSection: React.FC = () => {
     : FAQ_ITEMS.filter(f => f.category === selectedCategory);
 
   return (
-    <section id="faq" className="py-16 md:py-20 px-4 relative z-10">
+    <section id="faq" className="py-10 md:py-12 px-4 relative z-10">
       <div className="max-w-4xl mx-auto text-right">
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-10">

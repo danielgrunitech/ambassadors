@@ -7,7 +7,7 @@ export const MissionBanner: React.FC = () => {
   ];
 
   return (
-    <section id="about" className="py-12 px-4 relative z-10">
+    <section id="about" className="py-10 md:py-12 px-4 relative z-10">
       <div className="max-w-5xl mx-auto bg-[#111215] rounded-[2.5rem] p-8 md:p-12 shadow-2xl border border-white/10 text-center relative overflow-visible">
         {/* Speech Emoticon from reference site */}
         <img
