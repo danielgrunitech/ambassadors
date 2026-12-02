@@ -22,7 +22,12 @@ export const FaqSection: React.FC = () => {
     <section id="faq" className="py-10 md:py-12 px-4 relative z-10">
       <div className="max-w-4xl mx-auto text-right">
         {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10">
+        <div className="text-center max-w-2xl mx-auto mb-10 relative">
+          <img
+            src="/nb-clock.png"
+            alt="FAQ Clock"
+            className="hidden md:block absolute -top-4 -left-10 w-16 h-16 object-contain drop-shadow-xl pointer-events-none -rotate-12"
+          />
           <h2 className="font-google-heading font-black text-3xl md:text-4xl mb-3 text-white leading-tight">
             שאלות נפוצות{' '}
             <span style={{ backgroundImage: "linear-gradient(to right, #4285F4, #EA4335, #FBBC04, #34A853)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>

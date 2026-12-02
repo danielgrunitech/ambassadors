@@ -34,6 +34,11 @@ export const PersonaCards: React.FC = () => {
 
             {/* Card 2 */}
             <div className="bg-[#181512] p-8 rounded-3xl shadow-xl border border-amber-500/30 relative z-10 transition-transform duration-200 hover:-translate-y-1">
+              <img
+                src="/nb-lightbulb.png"
+                alt="Creative Lightbulb"
+                className="absolute -top-10 left-4 md:-top-12 md:left-6 w-16 h-16 md:w-20 md:h-20 z-20 drop-shadow-2xl transform rotate-6 hidden md:block object-contain pointer-events-none"
+              />
               <h3 className="font-google-heading font-bold text-2xl mb-4 text-white leading-tight">
                 החושבים היצירתיים
               </h3>
@@ -59,6 +64,11 @@ export const PersonaCards: React.FC = () => {
 
             {/* Card 4 */}
             <div className="bg-[#181320] p-8 rounded-3xl shadow-xl border border-purple-500/30 relative z-10 transition-transform duration-200 hover:-translate-y-1">
+              <img
+                src="/nb-trophy.png"
+                alt="Trophy"
+                className="absolute -bottom-8 left-4 md:-bottom-10 md:left-6 w-16 h-16 md:w-20 md:h-20 z-20 drop-shadow-2xl transform -rotate-6 hidden md:block object-contain pointer-events-none"
+              />
               <h3 className="font-google-heading font-bold text-2xl mb-4 text-white leading-tight">
                 יוצרי האימפקט
               </h3>
