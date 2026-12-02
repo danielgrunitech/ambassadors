@@ -15,11 +15,6 @@ export const MissionBanner: React.FC = () => {
           alt="Speech"
           className="absolute -top-10 -right-4 md:-right-8 w-24 h-24 md:w-32 md:h-32 object-contain z-20 drop-shadow-2xl pointer-events-none"
         />
-        <img
-          src="/nb-gemini-3d.png"
-          alt="Gemini 3D"
-          className="hidden sm:block absolute -bottom-8 -left-4 md:-left-8 w-24 h-24 md:w-28 md:h-28 object-contain z-20 drop-shadow-2xl pointer-events-none -rotate-6"
-        />
 
         {/* Heading */}
         <h2 className="text-3xl sm:text-4xl font-google-heading font-black mb-6 text-white tracking-tight">

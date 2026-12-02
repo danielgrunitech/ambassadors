@@ -1,6 +1,7 @@
 import React from 'react';
-import { Check, ArrowLeft } from 'lucide-react';
+import { Award, GraduationCap, Zap, Check, ArrowLeft } from 'lucide-react';
 import { PROGRAM_BENEFITS } from '../data/content';
+import { GeminiSparkle } from './GeminiLogo';
 
 export const RewardsSection: React.FC = () => {
   const benefitConfig: Record<
@@ -18,7 +19,7 @@ export const RewardsSection: React.FC = () => {
     }
   > = {
     'gemini-advanced': {
-      icon: <img src="/nb-brackets.png" alt="Gemini Pro" className="w-10 h-10 object-contain" />,
+      icon: <GeminiSparkle size={26} />,
       accentColor: '#4285F4',
       glowGradient: 'from-[#4285F4]/25 via-[#7C4DFF]/15 to-transparent',
       hoverBorder: 'hover:border-[#4285F4]/60 hover:shadow-[0_20px_60px_rgba(66,133,244,0.2)]',
@@ -29,7 +30,7 @@ export const RewardsSection: React.FC = () => {
       isFeatured: true
     },
     'certification': {
-      icon: <img src="/nb-diploma.png" alt="Certificate" className="w-10 h-10 object-contain" />,
+      icon: <Award className="w-6 h-6 text-[#EA4335]" />,
       accentColor: '#EA4335',
       glowGradient: 'from-[#EA4335]/25 via-[#FBBC04]/10 to-transparent',
       hoverBorder: 'hover:border-[#EA4335]/60 hover:shadow-[0_20px_60px_rgba(234,67,53,0.2)]',
@@ -39,7 +40,7 @@ export const RewardsSection: React.FC = () => {
       categoryCode: '02 // OFFICIAL TITLE & ALUMNI'
     },
     'weekly-seminars': {
-      icon: <img src="/nb-grad-cap.png" alt="Masterclasses" className="w-10 h-10 object-contain" />,
+      icon: <GraduationCap className="w-6 h-6 text-[#FBBC04]" />,
       accentColor: '#FBBC04',
       glowGradient: 'from-[#FBBC04]/25 via-[#EA4335]/10 to-transparent',
       hoverBorder: 'hover:border-[#FBBC04]/60 hover:shadow-[0_20px_60px_rgba(251,188,4,0.2)]',
@@ -49,7 +50,7 @@ export const RewardsSection: React.FC = () => {
       categoryCode: '03 // 5 MASTERCLASSES'
     },
     'surprises-and-access': {
-      icon: <img src="/nb-globe.png" alt="Campus Pods" className="w-10 h-10 object-contain" />,
+      icon: <Zap className="w-6 h-6 text-[#34A853]" />,
       accentColor: '#34A853',
       glowGradient: 'from-[#34A853]/25 via-[#4285F4]/10 to-transparent',
       hoverBorder: 'hover:border-[#34A853]/60 hover:shadow-[0_20px_60px_rgba(52,168,83,0.2)]',

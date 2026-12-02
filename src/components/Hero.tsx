@@ -22,16 +22,6 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
         className="absolute top-12 right-4 md:right-28 w-28 h-28 md:w-40 md:h-40 object-contain opacity-95 drop-shadow-[0_20px_40px_rgba(251,188,4,0.25)] pointer-events-none animate-pulse"
         style={{ animationDuration: '5s' }}
       />
-      <img
-        src="/nb-grad-cap.png"
-        alt="Graduation Cap"
-        className="hidden md:block absolute bottom-10 left-8 lg:left-24 w-24 h-24 lg:w-32 lg:h-32 object-contain opacity-90 drop-shadow-[0_20px_40px_rgba(49,134,255,0.25)] pointer-events-none -rotate-12"
-      />
-      <img
-        src="/nb-laptop.png"
-        alt="Laptop"
-        className="hidden md:block absolute bottom-10 right-8 lg:right-24 w-24 h-24 lg:w-32 lg:h-32 object-contain opacity-90 drop-shadow-[0_20px_40px_rgba(255,255,255,0.15)] pointer-events-none rotate-12"
-      />
 
       <div className="max-w-4xl mx-auto relative z-10">
         {/* Main Title - Google Sans Flex */}

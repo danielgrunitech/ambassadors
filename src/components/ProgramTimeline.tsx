@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft } from 'lucide-react';
+import { Video, FileText, Sparkles, ArrowLeft } from 'lucide-react';
 import { PROGRAM_STEPS } from '../data/content';
 
 export const ProgramTimeline: React.FC = () => {
@@ -10,9 +10,9 @@ export const ProgramTimeline: React.FC = () => {
   ];
 
   const stepIcons = [
-    <img src="/nb-retro-pc.png" alt="Video Intro" className="w-8 h-8 object-contain" />,
-    <img src="/nb-books.png" alt="Application Form" className="w-8 h-8 object-contain" />,
-    <img src="/nb-keychain.png" alt="Welcome Event" className="w-8 h-8 object-contain" />
+    <Video className="w-5 h-5 text-white" />,
+    <FileText className="w-5 h-5 text-white" />,
+    <Sparkles className="w-5 h-5 text-white" />
   ];
 
   return (
