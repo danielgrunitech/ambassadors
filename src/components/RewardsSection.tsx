@@ -76,7 +76,7 @@ export const RewardsSection: React.FC = () => {
           </div>
 
           <h2 className="font-google-heading font-black text-4xl sm:text-5xl md:text-6xl text-white mb-5 tracking-tight leading-[1.15]">
-            <span>מה מקבלים שגרירי </span>
+            <span>מה תקבלו כשגרירי </span>
             <bdi dir="ltr" className="inline-block whitespace-nowrap">
               <span className="text-white">Google </span>
               <span style={{ backgroundImage: "linear-gradient(to right, #4285F4, #EA4335, #FBBC04, #34A853)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
@@ -141,23 +141,27 @@ export const RewardsSection: React.FC = () => {
                   </h3>
 
                   {/* Description in Google Sans Regular */}
-                  <p className="font-google-body text-gray-300 text-sm sm:text-base mb-6 leading-relaxed font-normal">
-                    {benefit.description}
-                  </p>
+                  {benefit.description && (
+                    <p className="font-google-body text-gray-300 text-sm sm:text-base mb-6 leading-relaxed font-normal">
+                      {benefit.description}
+                    </p>
+                  )}
 
                   {/* High-Contrast Feature Points List with Custom Hardware Checkmarks */}
-                  <div className="space-y-3.5 pt-5 border-t border-white/[0.08] mb-6">
-                    {benefit.details.map((point, pIdx) => (
-                      <div key={pIdx} className="flex items-start gap-3.5 group/item">
-                        <div className="w-5 h-5 rounded-full bg-white/[0.06] border border-white/15 flex items-center justify-center shrink-0 mt-0.5 group-hover/item:border-white/40 group-hover/item:bg-white/[0.1] transition-all shadow-xs">
-                          <Check className={`w-3 h-3 ${config.checkColor}`} strokeWidth={3} />
+                  {benefit.details.length > 0 && (
+                    <div className="space-y-3.5 pt-5 border-t border-white/[0.08] mb-6">
+                      {benefit.details.map((point, pIdx) => (
+                        <div key={pIdx} className="flex items-start gap-3.5 group/item">
+                          <div className="w-5 h-5 rounded-full bg-white/[0.06] border border-white/15 flex items-center justify-center shrink-0 mt-0.5 group-hover/item:border-white/40 group-hover/item:bg-white/[0.1] transition-all shadow-xs">
+                            <Check className={`w-3 h-3 ${config.checkColor}`} strokeWidth={3} />
+                          </div>
+                          <span className="font-google-body text-sm sm:text-[15px] text-gray-200 leading-snug group-hover/item:text-white transition-colors">
+                            {point}
+                          </span>
                         </div>
-                        <span className="font-google-body text-sm sm:text-[15px] text-gray-200 leading-snug group-hover/item:text-white transition-colors">
-                          {point}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 {/* Optional Action / Link with Google-Styled Pill Button */}

@@ -30,7 +30,7 @@ export const FaqSection: React.FC = () => {
             </span>
           </h2>
           <p className="font-google-body text-gray-400 text-base">
-            כל מה שחשוב לדעת על תוכנית שגרירי Google Gemini בישראל
+            כל מה שחשוב לדעת על תוכנית שגרירי Google Student Ambassadors
           </p>
         </div>
 

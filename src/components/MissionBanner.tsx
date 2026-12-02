@@ -18,7 +18,7 @@ export const MissionBanner: React.FC = () => {
 
         {/* Heading */}
         <h2 className="text-3xl sm:text-4xl font-google-heading font-black mb-6 text-white tracking-tight">
-          מבט אל תוכנית{' '}
+          אודות התוכנית{' '}
           <span style={{ backgroundImage: "linear-gradient(to right, #4285F4, #EA4335, #FBBC04, #34A853)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
             Google Student Ambassadors
           </span>
@@ -26,7 +26,7 @@ export const MissionBanner: React.FC = () => {
 
         {/* Text */}
         <p className="font-google-body text-gray-300 max-w-3xl mx-auto mb-4 text-base sm:text-lg leading-relaxed">
-          Google Student Ambassadors היא תוכנית הכשרה והובלה קהילתית רשמית של Google בישראל, המיועדת לסטודנטים וסטודנטיות לתואר ראשון (משנה ב' ומעלה) המבקשים להוביל חדשנות דיגיטלית בקמפוס שלהם. התוכנית מחברת בין עולמות הבינה המלאכותית לבין יצירת תוכן, סטוריטלינג והובלת קהילה – בספרינט ממוקד של 15 שבועות רצופים לאורך סמסטר ב' של שנת הלימודים תשפ"ז (ממרץ עד סוף יוני 2027, לפני תקופת המבחנים).
+          Google Student Ambassadors היא תוכנית הכשרה והובלה קהילתית רשמית של Google בישראל, המיועדת לסטודנטים וסטודנטיות לתואר ראשון (משנה ב' ומעלה) המבקשים להוביל חדשנות דיגיטלית בקמפוס שלהם. התוכנית מחברת בין עולמות הבינה המלאכותית לבין יצירת תוכן, סטוריטלינג והובלת קהילה - תוכנית ממוקדת של 15 שבועות רצופים לאורך סמסטר ב' של שנת הלימודים תשפ"ז (ממרץ עד סוף יוני 2027, לפני תקופת המבחנים).
         </p>
 
         <p className="font-google-heading font-semibold text-sm sm:text-base text-[#3186FF] mb-10">

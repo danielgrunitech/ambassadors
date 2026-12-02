@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, HelpCircle, Eye, ArrowLeft, MessageSquare } from 'lucide-react';
+import { Mail, Eye, ArrowLeft, MessageSquare } from 'lucide-react';
 
 interface ContactSectionProps {
   onOpenAccessibility: () => void;
@@ -8,13 +8,6 @@ interface ContactSectionProps {
 export const ContactSection: React.FC<ContactSectionProps> = ({
   onOpenAccessibility
 }) => {
-  const handleFaqScroll = () => {
-    const faqElement = document.querySelector('#faq');
-    if (faqElement) {
-      faqElement.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <section id="contact" className="py-16 md:py-20 px-4 relative z-10 text-right">
       <div className="max-w-5xl mx-auto">
@@ -36,8 +29,8 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
           </p>
         </div>
 
-        {/* 3 Contact Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* 2 Contact Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
           {/* Card 1: Direct Email */}
           <div className="bg-[#111215] rounded-3xl p-6 sm:p-7 border border-white/10 hover:border-[#3186FF]/40 transition-all shadow-xl flex flex-col justify-between group">
             <div>
@@ -62,33 +55,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             </div>
           </div>
 
-          {/* Card 2: FAQ Anchor */}
-          <div className="bg-[#111215] rounded-3xl p-6 sm:p-7 border border-white/10 hover:border-[#FBBC04]/40 transition-all shadow-xl flex flex-col justify-between group">
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-[#1A1813] border border-[#FBBC04]/30 flex items-center justify-center text-[#FBBC04] mb-5 group-hover:scale-105 transition-transform">
-                <HelpCircle className="w-6 h-6" />
-              </div>
-              <h3 className="font-google-heading font-bold text-lg text-white mb-2">
-                שאלות ותשובות נפוצות
-              </h3>
-              <p className="font-google-body text-gray-400 text-xs sm:text-sm leading-relaxed mb-4">
-                ריכזנו תשובות מפורטות על שעות ההתחייבות בסמסטר ב', תנאי הסף, מנוי Gemini Pro והעבודה בצוותי קמפוס (Pods).
-              </p>
-            </div>
-
-            <div className="pt-4 border-t border-white/10">
-              <button
-                type="button"
-                onClick={handleFaqScroll}
-                className="w-full py-2.5 px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] text-white text-xs font-google-heading font-bold transition-colors inline-flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span>לצפייה בכל השאלות הנפוצות</span>
-                <ArrowLeft className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-
-          {/* Card 3: Accessibility Support */}
+          {/* Card 2: Accessibility Support */}
           <div className="bg-[#111215] rounded-3xl p-6 sm:p-7 border border-white/10 hover:border-[#34A853]/40 transition-all shadow-xl flex flex-col justify-between group">
             <div>
               <div className="w-12 h-12 rounded-2xl bg-[#111C15] border border-[#34A853]/30 flex items-center justify-center text-[#34A853] mb-5 group-hover:scale-105 transition-transform">

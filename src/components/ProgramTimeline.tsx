@@ -1,22 +1,18 @@
 import React from 'react';
-import { Video, FileText, Sparkles, GraduationCap, Award, ArrowLeft } from 'lucide-react';
+import { Video, FileText, Sparkles, ArrowLeft } from 'lucide-react';
 import { PROGRAM_STEPS } from '../data/content';
 
 export const ProgramTimeline: React.FC = () => {
   const stepBadges = [
     'סרטון קצר (עד 2 דק\')',
-    'שאלון קצר (ללא ראיונות)',
-    'אירוע פתיחה במרץ',
-    'ספרינט 15 שבועות (מרץ–יוני)',
-    'סיום ביוני ותעודה'
+    'שאלון קצר',
+    'אירוע פתיחה במרץ'
   ];
 
   const stepIcons = [
     <Video className="w-5 h-5 text-white" />,
     <FileText className="w-5 h-5 text-white" />,
-    <Sparkles className="w-5 h-5 text-white" />,
-    <GraduationCap className="w-5 h-5 text-white" />,
-    <Award className="w-5 h-5 text-white" />
+    <Sparkles className="w-5 h-5 text-white" />
   ];
 
   return (
@@ -31,9 +27,9 @@ export const ProgramTimeline: React.FC = () => {
           </div>
 
           <h2 className="font-google-heading font-black text-4xl sm:text-5xl md:text-6xl mb-4 text-white tracking-tight leading-[1.15]">
-            שלבי התוכנית{' '}
+            שלבי הקבלה{' '}
             <span className="text-google-quad">
-              בישראל
+              לתוכנית
             </span>
           </h2>
           <p className="font-google-body text-gray-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto font-normal">
@@ -60,8 +56,8 @@ export const ProgramTimeline: React.FC = () => {
           </div>
         </div>
 
-        {/* 5 Steps Grid - Consistent Black Box Aesthetic with White Text */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        {/* 3 Steps Grid - Consistent Black Box Aesthetic with White Text */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {PROGRAM_STEPS.map((step, idx) => (
             <div
               key={idx}
@@ -99,9 +95,9 @@ export const ProgramTimeline: React.FC = () => {
 
               {/* Step Footer */}
               <div className="pt-4 mt-6 border-t border-white/10 flex items-center justify-between text-[11px] font-google-heading font-bold text-gray-400">
-                <span>שלב {idx + 1} מתוך 5</span>
-                {idx < 4 && (
-                  <ArrowLeft className="w-3.5 h-3.5 opacity-60 text-gray-400 group-hover:text-white group-hover:-translate-x-1 transition-all hidden lg:block" />
+                <span>שלב {idx + 1} מתוך 3</span>
+                {idx < 2 && (
+                  <ArrowLeft className="w-3.5 h-3.5 opacity-60 text-gray-400 group-hover:text-white group-hover:-translate-x-1 transition-all hidden md:block" />
                 )}
               </div>
             </div>
