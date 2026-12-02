@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, Eye, ArrowLeft, MessageSquare } from 'lucide-react';
+import { Mail, Eye, ArrowLeft } from 'lucide-react';
 
 interface ContactSectionProps {
   onOpenAccessibility: () => void;
@@ -13,11 +13,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
       <div className="max-w-5xl mx-auto">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#131722] border border-[#3186FF]/30 text-[#3186FF] text-xs font-semibold mb-4 backdrop-blur-md">
-            <MessageSquare className="w-3.5 h-3.5 text-[#3186FF]" />
-            <span>צוות התוכנית כאן בשבילכם</span>
-          </div>
-
           <h2 className="font-google-heading font-black text-3xl md:text-5xl mb-4 text-white tracking-tight leading-tight">
             יצירת קשר{' '}
             <span style={{ backgroundImage: "linear-gradient(to right, #4285F4, #EA4335, #FBBC04, #34A853)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
