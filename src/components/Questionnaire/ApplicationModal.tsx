@@ -550,7 +550,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                         {/* Email */}
                         <div>
                           <label htmlFor="app-email" className="block text-sm font-google-heading font-medium text-gray-800 mb-1.5">
-                            כתובת דוא"ל (עדיפות למייל אקדמי) <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
+                            כתובת דוא"ל <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
                           </label>
                           <input
                             id="app-email"
@@ -690,10 +690,10 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                       {/* Hobbies and Interests */}
                       <div>
                         <label htmlFor="app-hobbies" className="block text-sm font-google-heading font-medium text-gray-800 mb-1">
-                          תחביבים ותחומי עניין (מעבר לספרי הלימוד!) <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
+                          תחביבים ותחומי עניין <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
                         </label>
                         <p id="app-hobbies-hint" className="font-google-body text-xs text-gray-500 mb-2.5 leading-relaxed">
-                          מה מעסיק אתכם בזמנכם הפנוי? מרתון סדרות, פרויקטים של קוד אל תוך הלילה, יצירת תוכן ב-TikTok או אימונים בחדר הכושר? נשמח להכיר אתכם טוב יותר.
+                          מה מעסיק אתכם בזמנכם הפנוי? מרתון סדרות, פרויקטים של קוד אל תוך הלילה, יצירת תוכן או אימונים בחדר הכושר? נשמח להכיר אתכם טוב יותר.
                         </p>
                         <textarea
                           id="app-hobbies"
@@ -1055,12 +1055,12 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                       </div>
 
                       <p className="font-google-body text-xs text-gray-600 leading-relaxed">
-                        אנחנו רוצים לשנות מהקצה לקצה את הדרך שבה סטודנטים נעזרים ב-AI בקמפוס! תציעו רעיון מפתיע ומחוץ לקופסה לאירוע שטח או פעילות פופ-אפ בקמפוס (בדשא, בספריה, או בין ההרצאות) שתשנה לחלוטין את האופן שבו סטודנטים משתמשים ב-Gemini וב-Gemini Notebook ביום-יום האקדמי שלהם.
+                        אנחנו רוצים לשנות מהקצה לקצה את הדרך שבה סטודנטים נעזרים ב-AI בקמפוס! תציעו רעיון מפתיע ומחוץ לקופסה לאירוע שטח או פעילות פופ-אפ בקמפוס (בדשא, בספריה, או בין ההרצאות) שתשנה לחלוטין את האופן שבו סטודנטים משתמשים ב-Gemini ובכל כלי AI אחר של Google ביום-יום האקדמי שלהם.
                       </p>
 
                       <div>
                         <label htmlFor="app-campusPopUpIdea" className="block text-sm font-google-heading font-medium text-gray-800 mb-1">
-                          מה הרעיון, איך הוא נראה בפועל ומה יגרום לסטודנטים לעצור ולהשתתף? (נסחו ב-2–4 משפטים ממוקדים) <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
+                          מה הרעיון, איך הוא נראה בפועל ומה יגרום לסטודנטים לפנות זמן ולהשתתף? (נסחו ב-2–4 משפטים ממוקדים) <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
                         </label>
                         <textarea
                           id="app-campusPopUpIdea"
@@ -1103,7 +1103,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                       </div>
 
                       <label htmlFor="app-whyGoogleGeminiAmbassador" className="block text-sm font-google-heading font-medium text-gray-800">
-                        למה אתם באמת רוצים להיות שגרירי Google Gemini? <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
+                        למה אתם באמת רוצים להיות שגרירי Google? <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
                       </label>
                       <textarea
                         id="app-whyGoogleGeminiAmbassador"
@@ -1176,7 +1176,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                             <strong className="text-gray-900">• חלק א': היכרות מהירה</strong> — מי אתם ומה האנרגיה והגישה שאתם מביאים איתכם?
                           </div>
                           <div>
-                            <strong className="text-gray-900">• חלק ב': ה-Study Hack שלכם ב-AI</strong> — ספרו לנו על טיפ או שימוש חכם ופרקטי ב-Gemini או ב-Gemini Notebook (Study Hack) שפותר משימה אקדמית אמיתית, אתגר לימודי או תקלה בקוד.
+                            <strong className="text-gray-900">• חלק ב': ה-Study Hack שלכם ב-AI</strong> — ספרו לנו על טיפ או שימוש חכם ופרקטי ב-Gemini (Study Hack) שפותר משימה אקדמית אמיתית, אתגר לימודי או תקלה בקוד.
                           </div>
                           <div className="text-amber-700 font-semibold pt-1 border-t border-gray-200">
                             💡 טיפ חשוב: יתרון למי שישלבו בסרטון גם הדגמה חיה על המסך.
@@ -1207,27 +1207,6 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                         {errors.videoPitchUrl && (
                           <p id="err-videoPitchUrl" role="alert" className="text-xs text-[#EA4335] mt-1.5 font-medium">{errors.videoPitchUrl}</p>
                         )}
-                      </div>
-
-                      {/* Study Hack Summary */}
-                      <div>
-                        <label htmlFor="app-studyHackSummary" className="block text-sm font-google-heading font-medium text-gray-800 mb-1.5">
-                          תקציר ה-Study Hack שלכם (בשורה או שתיים):
-                        </label>
-                        <textarea
-                          id="app-studyHackSummary"
-                          rows={2}
-                          maxLength={250}
-                          value={formData.studyHackSummary || ''}
-                          onChange={(e) => handleChange('studyHackSummary', e.target.value)}
-                          placeholder="בקצרה: מה ה-Study Hack שהצגתם בסרטון?"
-                          className="w-full p-4 rounded-2xl border border-gray-300 hover:border-gray-400 focus:border-[#1a73e8] focus:ring-4 focus:ring-blue-500/10 bg-gray-50/50 hover:bg-white focus:bg-white text-gray-900 text-sm leading-relaxed outline-none font-google-body placeholder-gray-400"
-                        />
-                        <div className="flex items-center justify-end mt-1 text-[11px] text-gray-400 font-google-body">
-                          <span className={(formData.studyHackSummary || '').length >= 250 ? 'text-[#EA4335] font-semibold' : ''}>
-                            {(formData.studyHackSummary || '').length} / 250 תווים
-                          </span>
-                        </div>
                       </div>
                     </div>
 
