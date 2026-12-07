@@ -857,7 +857,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                           </h5>
                         </div>
                         <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-[#1a73e8] border border-blue-200 font-google-heading">
-                          Gemini Canvas
+                          Gemini AI
                         </span>
                       </div>
 
@@ -865,13 +865,13 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                       <div className="bg-blue-50/60 rounded-2xl p-4 sm:p-5 border border-blue-200 text-xs text-gray-800 leading-relaxed space-y-2">
                         <div className="font-bold text-[#1a73e8] flex items-center gap-1.5 font-google-heading">
                           <GeminiSparkle size={14} />
-                          <span>פיצ'ר Gemini Canvas של Google</span>
+                          <span>פתרון אתגרים בקמפוס עם Gemini</span>
                         </div>
                         <p className="font-google-body text-gray-700">
-                          ל-Gemini יש פיצ'ר סופר חזק שנקרא <strong>Gemini Canvas</strong> – מרחב עבודה אינטראקטיבי שבו אפשר לבנות מסמכים דינמיים, שאלונים, כלי עבודה או "אפליקציות פשוטות" רק באמצעות פרומפטים בטקסט פשוט (ללא שום צורך ברקע בטכנולוגיה או בקוד!).
+                          ל-<strong>Google Gemini</strong> יש מגוון כלים ויכולות שמאפשרים לסטודנטים ללמוד חכם יותר, לבנות פתרונות יצירתיים ולחסוך זמן יקר – החל מסיכום ומחקר עומק ועד בניית כלים, שאלונים או עוזרי למידה מותאמים אישית (ללא שום צורך ברקע טכנולוגי או בקוד!).
                         </p>
                         <p className="font-medium text-[#1a73e8] font-google-body">
-                          המשימה שלכם: דמיינו שאתם רוצים לפתור בעיה או ליצור כלי עזר קטן ביום-יום של הסטודנטים בקמפוס שלכם בלחיצת כפתור.
+                          המשימה שלכם: דמיינו שאתם רוצים לפתור בעיה אמיתית או לשדרג את היום-יום של הסטודנטים בקמפוס שלכם בעזרת Gemini.
                         </p>
                       </div>
 
@@ -909,10 +909,10 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
 
                       <div>
                         <label htmlFor="app-canvasSolutionDetails" className="block text-sm font-google-heading font-medium text-gray-800 mb-1">
-                          2. איך הכלי האינטראקטיבי שלכם ב-Canvas יעבוד בפועל, ולמה Canvas מתאים לזה? <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
+                          2. איך הפתרון שלכם ב-Gemini יעבוד בפועל, ומה הופך אותו למיוחד? <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
                         </label>
                         <p className="font-google-body text-xs text-gray-500 mb-2">
-                          מה המשתמשים יראו, איזה פרומפט/הנחיה תגדירו ל-Gemini, ואיך הסטודנטים יפעלו מול התוצר? למה לדעתכם פיצ'ר כמו Canvas מתאים לזה במיוחד בהשוואה לכלים אחרים?
+                          איך הסטודנטים ישתמשו ב-Gemini, אילו הנחיות (פרומפטים) או יכולות של Gemini תרתמו למשימה, ואיזה ערך מוסף זה ייתן להם בחיי היום-יום בקמפוס?
                         </p>
                         <textarea
                           id="app-canvasSolutionDetails"
@@ -924,7 +924,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                           aria-describedby={errors.canvasSolutionDetails ? 'err-canvasSolutionDetails' : undefined}
                           value={formData.canvasSolutionDetails}
                           onChange={(e) => handleChange('canvasSolutionDetails', e.target.value)}
-                          placeholder="הכלי יאפשר לסטודנטים להזין... והתוצר ב-Canvas יציג... בחרתי ב-Canvas כי..."
+                          placeholder="הפתרון שלי משתמש ב-Gemini כדי... הסטודנטים יזינו... וזה יעזור להם בקמפוס כי..."
                           className="w-full p-4 rounded-2xl border border-gray-300 hover:border-gray-400 focus:border-[#1a73e8] focus:ring-4 focus:ring-blue-500/10 bg-gray-50/50 hover:bg-white focus:bg-white text-gray-900 text-sm leading-relaxed outline-none font-google-body placeholder-gray-400"
                         />
                         <div className="flex items-center justify-between mt-1 text-[11px] text-gray-400 font-google-body">
