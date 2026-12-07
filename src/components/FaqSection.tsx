@@ -35,10 +35,12 @@ export const FaqSection: React.FC = () => {
         </div>
 
         {/* Categories Bar */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-8" role="group" aria-label="סינון שאלות לפי קטגוריה">
           {categories.map((cat) => (
             <button
               key={cat.id}
+              type="button"
+              aria-pressed={selectedCategory === cat.id}
               onClick={() => {
                 setSelectedCategory(cat.id);
                 setOpenIndex(null);
@@ -58,17 +60,24 @@ export const FaqSection: React.FC = () => {
         <div className="space-y-3">
           {filteredFaqs.map((faq, index) => {
             const isOpen = openIndex === index;
+            const answerId = `faq-answer-${index}`;
+            const questionId = `faq-question-${index}`;
             return (
               <div
                 key={index}
                 className="bg-[#111215] rounded-2xl border border-white/10 overflow-hidden shadow-xl transition-all"
               >
                 <button
+                  id={questionId}
+                  type="button"
+                  aria-expanded={isOpen}
+                  aria-controls={answerId}
                   onClick={() => setOpenIndex(isOpen ? null : index)}
                   className="w-full p-5 sm:p-6 text-right flex items-center justify-between gap-4 font-google-heading font-bold text-base sm:text-lg text-white hover:text-[#3186FF] transition-colors cursor-pointer"
                 >
                   <span>{faq.question}</span>
                   <ChevronDown
+                    aria-hidden="true"
                     className={`w-5 h-5 text-gray-400 shrink-0 transition-transform duration-200 ${
                       isOpen ? 'transform rotate-180 text-[#3186FF]' : ''
                     }`}
@@ -76,7 +85,12 @@ export const FaqSection: React.FC = () => {
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 sm:px-6 pb-6 pt-2 font-google-body text-gray-300 text-sm sm:text-base leading-relaxed border-t border-white/10">
+                  <div
+                    id={answerId}
+                    role="region"
+                    aria-labelledby={questionId}
+                    className="px-5 sm:px-6 pb-6 pt-2 font-google-body text-gray-300 text-sm sm:text-base leading-relaxed border-t border-white/10"
+                  >
                     {faq.answer}
                   </div>
                 )}

@@ -12,7 +12,8 @@ export const MissionBanner: React.FC = () => {
         {/* Speech Emoticon from reference site */}
         <img
           src="/speach-light-emoticon.png"
-          alt="Speech"
+          alt=""
+          aria-hidden="true"
           className="absolute -top-10 -right-4 md:-right-8 w-24 h-24 md:w-32 md:h-32 object-contain z-20 drop-shadow-2xl pointer-events-none"
         />
 

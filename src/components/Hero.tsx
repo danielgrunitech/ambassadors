@@ -12,13 +12,15 @@ export const Hero: React.FC<HeroProps> = ({ onOpenApply }) => {
       {/* 3D Floating Emoticons matching Google Brand Toolkit */}
       <img
         src="/music-emoticon.png"
-        alt="Music"
+        alt=""
+        aria-hidden="true"
         className="absolute top-16 left-4 md:left-24 w-24 h-24 md:w-36 md:h-36 object-contain opacity-95 drop-shadow-[0_20px_40px_rgba(49,134,255,0.25)] pointer-events-none animate-pulse"
         style={{ animationDuration: '4s' }}
       />
       <img
         src="/star-emoticon.png"
-        alt="Star"
+        alt=""
+        aria-hidden="true"
         className="absolute top-12 right-4 md:right-28 w-28 h-28 md:w-40 md:h-40 object-contain opacity-95 drop-shadow-[0_20px_40px_rgba(251,188,4,0.25)] pointer-events-none animate-pulse"
         style={{ animationDuration: '5s' }}
       />

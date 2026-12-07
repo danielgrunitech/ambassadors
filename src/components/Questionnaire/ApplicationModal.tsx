@@ -28,6 +28,7 @@ import {
 } from '../../utils/storage';
 import { CustomSelect } from './CustomSelect';
 import { GeminiSparkle } from '../GeminiLogo';
+import { useAccessibleModal } from '../../hooks/useAccessibleModal';
 
 interface ApplicationModalProps {
   isOpen: boolean;
@@ -77,24 +78,15 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
     }
   }, [isOpen]);
 
-  // Handle ESC key for fullscreen & modal close
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        if (isFullscreen) {
-          setIsFullscreen(false);
-        } else {
-          onClose();
-        }
-      }
-    };
-    if (isOpen) {
-      window.addEventListener('keydown', handleKeyDown);
+  const handleModalClose = () => {
+    if (isFullscreen) {
+      setIsFullscreen(false);
+    } else {
+      onClose();
     }
-    return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isOpen, isFullscreen, onClose]);
+  };
+
+  const modalRef = useAccessibleModal(isOpen, handleModalClose);
 
   const handleChange = (field: keyof ApplicationFormData, value: any) => {
     setFormData((prev) => {
@@ -256,7 +248,12 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
       }`}
     >
       <div
-        className={`bg-white font-google-body text-right flex flex-col transition-all duration-200 overflow-hidden ${
+        ref={modalRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="application-modal-title"
+        tabIndex={-1}
+        className={`bg-white font-google-body text-right flex flex-col transition-all duration-200 overflow-hidden focus:outline-none ${
           isFullscreen
             ? 'w-full h-full max-w-none max-h-none rounded-none border-0 shadow-none'
             : 'w-full max-w-4xl rounded-[2.25rem] shadow-2xl border border-gray-200 my-auto max-h-[94vh]'
@@ -312,7 +309,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
             </div>
 
             <div className="flex items-center gap-2 mt-1 flex-wrap">
-              <h3 className="text-xl sm:text-2xl font-google-heading font-black text-gray-900 tracking-tight">
+              <h3 id="application-modal-title" className="text-xl sm:text-2xl font-google-heading font-black text-gray-900 tracking-tight">
                 שאלון הגשת מועמדות
               </h3>
               <span className="text-xs text-gray-500 font-medium hidden sm:inline">
@@ -335,6 +332,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                       <button
                         key={def.step}
                         type="button"
+                        aria-current={isCurrent ? 'step' : undefined}
                         onClick={() => {
                           if (def.step < currentStep) setCurrentStep(def.step);
                         }}
@@ -386,7 +384,8 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                 <div className="relative mx-auto w-24 h-24 flex items-center justify-center">
                   <img
                     src="/star-emoticon.png"
-                    alt="Success"
+                    alt=""
+                    aria-hidden="true"
                     className="w-20 h-20 object-contain drop-shadow-md animate-bounce"
                   />
                 </div>
@@ -485,7 +484,8 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                         <div className="hidden sm:block shrink-0 pt-2">
                           <img
                             src="/speach-light-emoticon.png"
-                            alt="Welcome"
+                            alt=""
+                            aria-hidden="true"
                             className="w-16 h-16 object-contain drop-shadow-md"
                           />
                         </div>
@@ -509,64 +509,84 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                       <div className="grid sm:grid-cols-2 gap-5">
                         {/* Full Name */}
                         <div>
-                          <label className="block text-sm font-google-heading font-medium text-gray-800 mb-1.5">
-                            שם מלא <span className="text-[#EA4335] font-bold">*</span>
+                          <label htmlFor="app-fullName" className="block text-sm font-google-heading font-medium text-gray-800 mb-1.5">
+                            שם מלא <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
                           </label>
                           <input
+                            id="app-fullName"
                             type="text"
+                            required
+                            aria-required="true"
+                            aria-invalid={Boolean(errors.fullName)}
+                            aria-describedby={errors.fullName ? 'err-fullName' : undefined}
                             value={formData.fullName}
                             onChange={(e) => handleChange('fullName', e.target.value)}
                             placeholder="ישראל ישראלי"
                             className="w-full px-4 py-3 rounded-2xl border border-gray-300 hover:border-gray-400 focus:border-[#1a73e8] focus:ring-4 focus:ring-blue-500/10 bg-gray-50/50 hover:bg-white focus:bg-white text-gray-900 text-sm transition-all outline-none font-google-body placeholder-gray-400"
                           />
-                          {errors.fullName && <p className="text-xs text-[#EA4335] mt-1.5 font-medium">{errors.fullName}</p>}
+                          {errors.fullName && <p id="err-fullName" role="alert" className="text-xs text-[#EA4335] mt-1.5 font-medium">{errors.fullName}</p>}
                         </div>
 
                         {/* Phone */}
                         <div>
-                          <label className="block text-sm font-google-heading font-medium text-gray-800 mb-1.5">
-                            מספר טלפון נייד (לוואטסאפ) <span className="text-[#EA4335] font-bold">*</span>
+                          <label htmlFor="app-phone" className="block text-sm font-google-heading font-medium text-gray-800 mb-1.5">
+                            מספר טלפון נייד (לוואטסאפ) <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
                           </label>
                           <input
+                            id="app-phone"
                             type="tel"
+                            required
+                            aria-required="true"
+                            aria-invalid={Boolean(errors.phone)}
+                            aria-describedby={errors.phone ? 'err-phone' : undefined}
                             value={formData.phone}
                             onChange={(e) => handleChange('phone', e.target.value)}
                             placeholder="050-1234567"
                             className="w-full px-4 py-3 rounded-2xl border border-gray-300 hover:border-gray-400 focus:border-[#1a73e8] focus:ring-4 focus:ring-blue-500/10 bg-gray-50/50 hover:bg-white focus:bg-white text-gray-900 text-sm transition-all outline-none font-google-body placeholder-gray-400"
                           />
-                          {errors.phone && <p className="text-xs text-[#EA4335] mt-1.5 font-medium">{errors.phone}</p>}
+                          {errors.phone && <p id="err-phone" role="alert" className="text-xs text-[#EA4335] mt-1.5 font-medium">{errors.phone}</p>}
                         </div>
 
                         {/* Email */}
                         <div>
-                          <label className="block text-sm font-google-heading font-medium text-gray-800 mb-1.5">
-                            כתובת דוא"ל (עדיפות למייל אקדמי) <span className="text-[#EA4335] font-bold">*</span>
+                          <label htmlFor="app-email" className="block text-sm font-google-heading font-medium text-gray-800 mb-1.5">
+                            כתובת דוא"ל (עדיפות למייל אקדמי) <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
                           </label>
                           <input
+                            id="app-email"
                             type="email"
+                            required
+                            aria-required="true"
+                            aria-invalid={Boolean(errors.email)}
+                            aria-describedby={errors.email ? 'err-email' : undefined}
                             value={formData.email}
                             onChange={(e) => handleChange('email', e.target.value)}
                             placeholder="student@campus.ac.il"
                             className="w-full px-4 py-3 rounded-2xl border border-gray-300 hover:border-gray-400 focus:border-[#1a73e8] focus:ring-4 focus:ring-blue-500/10 bg-gray-50/50 hover:bg-white focus:bg-white text-gray-900 text-sm transition-all outline-none font-google-body placeholder-gray-400"
                           />
-                          {errors.email && <p className="text-xs text-[#EA4335] mt-1.5 font-medium">{errors.email}</p>}
+                          {errors.email && <p id="err-email" role="alert" className="text-xs text-[#EA4335] mt-1.5 font-medium">{errors.email}</p>}
                         </div>
 
                         {/* ID Number */}
                         <div>
-                          <label className="block text-sm font-google-heading font-medium text-gray-800 mb-1.5">
-                            מספר תעודת זהות <span className="text-[#EA4335] font-bold">*</span>
+                          <label htmlFor="app-idNumber" className="block text-sm font-google-heading font-medium text-gray-800 mb-1.5">
+                            מספר תעודת זהות <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
                           </label>
                           <input
+                            id="app-idNumber"
                             type="text"
                             inputMode="numeric"
                             maxLength={9}
+                            required
+                            aria-required="true"
+                            aria-invalid={Boolean(errors.idNumber)}
+                            aria-describedby={errors.idNumber ? 'err-idNumber' : undefined}
                             value={formData.idNumber}
                             onChange={(e) => handleChange('idNumber', e.target.value.replace(/\D/g, ''))}
                             placeholder="123456789"
                             className="w-full px-4 py-3 rounded-2xl border border-gray-300 hover:border-gray-400 focus:border-[#1a73e8] focus:ring-4 focus:ring-blue-500/10 bg-gray-50/50 hover:bg-white focus:bg-white text-gray-900 text-sm transition-all outline-none font-google-body placeholder-gray-400"
                           />
-                          {errors.idNumber && <p className="text-xs text-[#EA4335] mt-1.5 font-medium">{errors.idNumber}</p>}
+                          {errors.idNumber && <p id="err-idNumber" role="alert" className="text-xs text-[#EA4335] mt-1.5 font-medium">{errors.idNumber}</p>}
                         </div>
                       </div>
                     </div>
@@ -669,15 +689,20 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
 
                       {/* Hobbies and Interests */}
                       <div>
-                        <label className="block text-sm font-google-heading font-medium text-gray-800 mb-1">
-                          תחביבים ותחומי עניין (מעבר לספרי הלימוד!) <span className="text-[#EA4335] font-bold">*</span>
+                        <label htmlFor="app-hobbies" className="block text-sm font-google-heading font-medium text-gray-800 mb-1">
+                          תחביבים ותחומי עניין (מעבר לספרי הלימוד!) <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
                         </label>
-                        <p className="font-google-body text-xs text-gray-500 mb-2.5 leading-relaxed">
+                        <p id="app-hobbies-hint" className="font-google-body text-xs text-gray-500 mb-2.5 leading-relaxed">
                           מה עושה לכם את זה? בינג' סדרות, פרויקטים של קוד לתוך הלילה, יצירת תוכן ב-TikTok, או אימונים במכון? בא לנו לדעת!
                         </p>
                         <textarea
+                          id="app-hobbies"
                           rows={3}
                           maxLength={500}
+                          required
+                          aria-required="true"
+                          aria-invalid={Boolean(errors.hobbiesAndInterests)}
+                          aria-describedby={errors.hobbiesAndInterests ? 'err-hobbies app-hobbies-hint' : 'app-hobbies-hint'}
                           value={formData.hobbiesAndInterests}
                           onChange={(e) => handleChange('hobbiesAndInterests', e.target.value)}
                           placeholder="ספרו לנו קצת על מה שאתם אוהבים לעשות בזמנכם הפנוי..."
@@ -685,7 +710,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                         />
                         <div className="flex items-center justify-between mt-1 text-[11px] text-gray-400 font-google-body">
                           {errors.hobbiesAndInterests ? (
-                            <p className="text-xs text-[#EA4335] font-medium">{errors.hobbiesAndInterests}</p>
+                            <p id="err-hobbies" role="alert" className="text-xs text-[#EA4335] font-medium">{errors.hobbiesAndInterests}</p>
                           ) : (
                             <span />
                           )}
@@ -814,7 +839,8 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                         <div className="hidden sm:block shrink-0 pt-2">
                           <img
                             src="/star-emoticon.png"
-                            alt="Star"
+                            alt=""
+                            aria-hidden="true"
                             className="w-16 h-16 object-contain drop-shadow-md"
                           />
                         </div>
@@ -850,15 +876,20 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                       </div>
 
                       <div>
-                        <label className="block text-sm font-google-heading font-medium text-gray-800 mb-1">
-                          1. מה הבעיה או הצורך בקמפוס שאתם רוצים לפתור? <span className="text-[#EA4335] font-bold">*</span>
+                        <label htmlFor="app-canvasCampusProblem" className="block text-sm font-google-heading font-medium text-gray-800 mb-1">
+                          1. מה הבעיה או הצורך בקמפוס שאתם רוצים לפתור? <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
                         </label>
                         <p className="font-google-body text-xs text-gray-500 mb-2">
                           (לדוגמה: מחולל סימולציות מבחן למשפטים/רפואה, מפת דרכים לסיכום מאמרים אקדמיים, כלי הרשמה מהיר לאירוע חברתי, או לוח משימות אינטראקטיבי לעבודה קבוצתית).
                         </p>
                         <textarea
+                          id="app-canvasCampusProblem"
                           rows={2}
                           maxLength={400}
+                          required
+                          aria-required="true"
+                          aria-invalid={Boolean(errors.canvasCampusProblem)}
+                          aria-describedby={errors.canvasCampusProblem ? 'err-canvasCampusProblem' : undefined}
                           value={formData.canvasCampusProblem}
                           onChange={(e) => handleChange('canvasCampusProblem', e.target.value)}
                           placeholder="הבעיה שאני רוצה לפתור בקמפוס היא..."
@@ -866,7 +897,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                         />
                         <div className="flex items-center justify-between mt-1 text-[11px] text-gray-400 font-google-body">
                           {errors.canvasCampusProblem ? (
-                            <p className="text-xs text-[#EA4335] font-medium">{errors.canvasCampusProblem}</p>
+                            <p id="err-canvasCampusProblem" role="alert" className="text-xs text-[#EA4335] font-medium">{errors.canvasCampusProblem}</p>
                           ) : (
                             <span />
                           )}
@@ -877,15 +908,20 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                       </div>
 
                       <div>
-                        <label className="block text-sm font-google-heading font-medium text-gray-800 mb-1">
-                          2. איך הכלי האינטראקטיבי שלכם ב-Canvas יעבוד בפועל, ולמה Canvas מתאים לזה? <span className="text-[#EA4335] font-bold">*</span>
+                        <label htmlFor="app-canvasSolutionDetails" className="block text-sm font-google-heading font-medium text-gray-800 mb-1">
+                          2. איך הכלי האינטראקטיבי שלכם ב-Canvas יעבוד בפועל, ולמה Canvas מתאים לזה? <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
                         </label>
                         <p className="font-google-body text-xs text-gray-500 mb-2">
                           מה המשתמשים יראו, איזה פרומפט/הנחיה תגדירו ל-Gemini, ואיך הסטודנטים יפעלו מול התוצר? למה לדעתכם פיצ'ר כמו Canvas מתאים לזה במיוחד בהשוואה לכלים אחרים?
                         </p>
                         <textarea
+                          id="app-canvasSolutionDetails"
                           rows={3}
                           maxLength={700}
+                          required
+                          aria-required="true"
+                          aria-invalid={Boolean(errors.canvasSolutionDetails)}
+                          aria-describedby={errors.canvasSolutionDetails ? 'err-canvasSolutionDetails' : undefined}
                           value={formData.canvasSolutionDetails}
                           onChange={(e) => handleChange('canvasSolutionDetails', e.target.value)}
                           placeholder="הכלי יאפשר לסטודנטים להזין... והתוצר ב-Canvas יציג... בחרתי ב-Canvas כי..."
@@ -893,7 +929,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                         />
                         <div className="flex items-center justify-between mt-1 text-[11px] text-gray-400 font-google-body">
                           {errors.canvasSolutionDetails ? (
-                            <p className="text-xs text-[#EA4335] font-medium">{errors.canvasSolutionDetails}</p>
+                            <p id="err-canvasSolutionDetails" role="alert" className="text-xs text-[#EA4335] font-medium">{errors.canvasSolutionDetails}</p>
                           ) : (
                             <span />
                           )}
@@ -933,12 +969,17 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                       </div>
 
                       <div>
-                        <label className="block text-sm font-google-heading font-medium text-gray-800 mb-1">
-                          מה הפך את התוכן למוצלח, ואיזה ערך הקהל שלכם קיבל ממנו? <span className="text-[#EA4335] font-bold">*</span>
+                        <label htmlFor="app-viralContentDescription" className="block text-sm font-google-heading font-medium text-gray-800 mb-1">
+                          מה הפך את התוכן למוצלח, ואיזה ערך הקהל שלכם קיבל ממנו? <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
                         </label>
                         <textarea
+                          id="app-viralContentDescription"
                           rows={2}
                           maxLength={500}
+                          required
+                          aria-required="true"
+                          aria-invalid={Boolean(errors.viralContentDescription)}
+                          aria-describedby={errors.viralContentDescription ? 'err-viralContentDescription' : undefined}
                           value={formData.viralContentDescription}
                           onChange={(e) => handleChange('viralContentDescription', e.target.value)}
                           placeholder="התוכן עבד מעולה כי... והערך המרכזי שהקהל לקח ממנו היה..."
@@ -946,7 +987,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                         />
                         <div className="flex items-center justify-between mt-1 text-[11px] text-gray-400 font-google-body">
                           {errors.viralContentDescription ? (
-                            <p className="text-xs text-[#EA4335] font-medium">{errors.viralContentDescription}</p>
+                            <p id="err-viralContentDescription" role="alert" className="text-xs text-[#EA4335] font-medium">{errors.viralContentDescription}</p>
                           ) : (
                             <span />
                           )}
@@ -971,12 +1012,17 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                         </span>
                       </div>
 
-                      <label className="block text-sm font-google-heading font-medium text-gray-800">
-                        ספרו לנו על פעם שבה הובלתם פרויקט, יוזמה או אירוע מאפס (באקדמיה, בצבא, או בקהילת סטודנטים). מה היה האתגר הכי מורכב בדרך, ואיך רתמתם אנשים לעבודה משותפת כדי להגיע לתוצאה? <span className="text-[#EA4335] font-bold">*</span>
+                      <label htmlFor="app-communityLeadershipStory" className="block text-sm font-google-heading font-medium text-gray-800">
+                        ספרו לנו על פעם שבה הובלתם פרויקט, יוזמה או אירוע מאפס (באקדמיה, בצבא, או בקהילת סטודנטים). מה היה האתגר הכי מורכב בדרך, ואיך רתמתם אנשים לעבודה משותפת כדי להגיע לתוצאה? <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
                       </label>
                       <textarea
+                        id="app-communityLeadershipStory"
                         rows={3}
                         maxLength={800}
+                        required
+                        aria-required="true"
+                        aria-invalid={Boolean(errors.communityLeadershipStory)}
+                        aria-describedby={errors.communityLeadershipStory ? 'err-communityLeadershipStory' : undefined}
                         value={formData.communityLeadershipStory}
                         onChange={(e) => handleChange('communityLeadershipStory', e.target.value)}
                         placeholder="הקמתי / הובלתי את... האתגר המרכזי היה... הצלחתי לרתום אנשים על ידי..."
@@ -984,7 +1030,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                       />
                       <div className="flex items-center justify-between mt-1 text-[11px] text-gray-400 font-google-body">
                         {errors.communityLeadershipStory ? (
-                          <p className="text-xs text-[#EA4335] font-medium">{errors.communityLeadershipStory}</p>
+                          <p id="err-communityLeadershipStory" role="alert" className="text-xs text-[#EA4335] font-medium">{errors.communityLeadershipStory}</p>
                         ) : (
                           <span />
                         )}
@@ -1013,12 +1059,17 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                       </p>
 
                       <div>
-                        <label className="block text-sm font-google-heading font-medium text-gray-800 mb-1">
-                          מה הרעיון, איך הוא נראה בפועל, ומה יגרום לסטודנטים לעצור הכל ולהשתתף? (זקקו את זה ל-2–4 משפטים חדים!) <span className="text-[#EA4335] font-bold">*</span>
+                        <label htmlFor="app-campusPopUpIdea" className="block text-sm font-google-heading font-medium text-gray-800 mb-1">
+                          מה הרעיון, איך הוא נראה בפועל, ומה יגרום לסטודנטים לעצור הכל ולהשתתף? (זקקו את זה ל-2–4 משפטים חדים!) <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
                         </label>
                         <textarea
+                          id="app-campusPopUpIdea"
                           rows={3}
                           maxLength={500}
+                          required
+                          aria-required="true"
+                          aria-invalid={Boolean(errors.campusPopUpIdea)}
+                          aria-describedby={errors.campusPopUpIdea ? 'err-campusPopUpIdea' : undefined}
                           value={formData.campusPopUpIdea}
                           onChange={(e) => handleChange('campusPopUpIdea', e.target.value)}
                           placeholder="הרעיון שלי הוא אירוע שטח שבו... הסטודנטים יחוו... ומה שימשוך אותם לעצור ולהשתתף הוא..."
@@ -1026,7 +1077,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                         />
                         <div className="flex items-center justify-between mt-1 text-[11px] text-gray-400 font-google-body">
                           {errors.campusPopUpIdea ? (
-                            <p className="text-xs text-[#EA4335] font-medium">{errors.campusPopUpIdea}</p>
+                            <p id="err-campusPopUpIdea" role="alert" className="text-xs text-[#EA4335] font-medium">{errors.campusPopUpIdea}</p>
                           ) : (
                             <span />
                           )}
@@ -1051,12 +1102,17 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                         </span>
                       </div>
 
-                      <label className="block text-sm font-google-heading font-medium text-gray-800">
-                        למה אתם באמת רוצים להיות שגרירי Google Gemini? <span className="text-[#EA4335] font-bold">*</span>
+                      <label htmlFor="app-whyGoogleGeminiAmbassador" className="block text-sm font-google-heading font-medium text-gray-800">
+                        למה אתם באמת רוצים להיות שגרירי Google Gemini? <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
                       </label>
                       <textarea
+                        id="app-whyGoogleGeminiAmbassador"
                         rows={3}
                         maxLength={700}
+                        required
+                        aria-required="true"
+                        aria-invalid={Boolean(errors.whyGoogleGeminiAmbassador)}
+                        aria-describedby={errors.whyGoogleGeminiAmbassador ? 'err-whyGoogleGeminiAmbassador' : undefined}
                         value={formData.whyGoogleGeminiAmbassador}
                         onChange={(e) => handleChange('whyGoogleGeminiAmbassador', e.target.value)}
                         placeholder="החיבור שלי ל-Google ול-AI התחיל כאשר... חשוב לי להוביל את התוכנית הזו בקמפוס שלי כי..."
@@ -1064,7 +1120,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                       />
                       <div className="flex items-center justify-between mt-1 text-[11px] text-gray-400 font-google-body">
                         {errors.whyGoogleGeminiAmbassador ? (
-                          <p className="text-xs text-[#EA4335] font-medium">{errors.whyGoogleGeminiAmbassador}</p>
+                          <p id="err-whyGoogleGeminiAmbassador" role="alert" className="text-xs text-[#EA4335] font-medium">{errors.whyGoogleGeminiAmbassador}</p>
                         ) : (
                           <span />
                         )}
@@ -1109,7 +1165,8 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                           </div>
                           <img
                             src="/speaker-emoticon.png"
-                            alt="Speaker"
+                            alt=""
+                            aria-hidden="true"
                             className="w-14 h-14 object-contain drop-shadow-md hidden sm:block shrink-0"
                           />
                         </div>
@@ -1129,30 +1186,36 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
 
                       {/* Video URL Input */}
                       <div>
-                        <label className="block text-sm font-google-heading font-medium text-gray-800 mb-1.5">
-                          קישור לסרטון הפיץ' שלכם <span className="text-[#EA4335] font-bold">*</span>
+                        <label htmlFor="app-videoPitchUrl" className="block text-sm font-google-heading font-medium text-gray-800 mb-1.5">
+                          קישור לסרטון הפיץ' שלכם <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
                         </label>
-                        <p className="font-google-body text-xs text-gray-500 mb-2">
+                        <p id="app-videoPitchUrl-hint" className="font-google-body text-xs text-gray-500 mb-2">
                           מדביקים את הקישור לסרטון ישירות בטופס – אין צורך להעלות קבצים! (ודאו שהרשאות הצפייה פתוחות)
                         </p>
                         <input
+                          id="app-videoPitchUrl"
                           type="url"
+                          required
+                          aria-required="true"
+                          aria-invalid={Boolean(errors.videoPitchUrl)}
+                          aria-describedby={errors.videoPitchUrl ? 'err-videoPitchUrl app-videoPitchUrl-hint' : 'app-videoPitchUrl-hint'}
                           value={formData.videoPitchUrl}
                           onChange={(e) => handleChange('videoPitchUrl', e.target.value)}
                           placeholder="https://drive.google.com/... או https://youtube.com/watch?v=..."
                           className="w-full px-4 py-3 rounded-2xl border border-gray-300 hover:border-gray-400 focus:border-[#EA4335] focus:ring-4 focus:ring-red-500/10 bg-gray-50/50 hover:bg-white focus:bg-white text-gray-900 text-sm outline-none font-google-body placeholder-gray-400"
                         />
                         {errors.videoPitchUrl && (
-                          <p className="text-xs text-[#EA4335] mt-1.5 font-medium">{errors.videoPitchUrl}</p>
+                          <p id="err-videoPitchUrl" role="alert" className="text-xs text-[#EA4335] mt-1.5 font-medium">{errors.videoPitchUrl}</p>
                         )}
                       </div>
 
                       {/* Study Hack Summary */}
                       <div>
-                        <label className="block text-sm font-google-heading font-medium text-gray-800 mb-1.5">
+                        <label htmlFor="app-studyHackSummary" className="block text-sm font-google-heading font-medium text-gray-800 mb-1.5">
                           תקציר ה-Study Hack שלכם (בשורה או שתיים):
                         </label>
                         <textarea
+                          id="app-studyHackSummary"
                           rows={2}
                           maxLength={250}
                           value={formData.studyHackSummary || ''}
@@ -1206,7 +1269,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                         </span>
                       </label>
                       {errors.agreedToTerms && (
-                        <p className="text-xs text-[#EA4335] mt-1 font-medium">{errors.agreedToTerms}</p>
+                        <p id="err-agreedToTerms" role="alert" className="text-xs text-[#EA4335] mt-1 font-medium">{errors.agreedToTerms}</p>
                       )}
                     </div>
                   </div>

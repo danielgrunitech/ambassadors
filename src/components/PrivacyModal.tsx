@@ -1,5 +1,6 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import { X, ShieldCheck } from 'lucide-react';
+import { useAccessibleModal } from '../hooks/useAccessibleModal';
 
 interface PrivacyModalProps {
   isOpen: boolean;
@@ -7,15 +8,7 @@ interface PrivacyModalProps {
 }
 
 export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) => {
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen) {
-        onClose();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  const modalRef = useAccessibleModal(isOpen, onClose);
 
   if (!isOpen) return null;
 
@@ -30,18 +23,25 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md overflow-y-auto">
-      <div className="bg-[#0B0C0E] w-full max-w-3xl rounded-[2.25rem] shadow-2xl border border-white/10 overflow-hidden flex flex-col max-h-[90vh] text-right font-google-body text-white">
+      <div
+        ref={modalRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="privacy-modal-title"
+        tabIndex={-1}
+        className="bg-[#0B0C0E] w-full max-w-3xl rounded-[2.25rem] shadow-2xl border border-white/10 overflow-hidden flex flex-col max-h-[90vh] text-right font-google-body text-white focus:outline-none"
+      >
         {/* Google 4-Color Accent Line */}
         <div className="h-1.5 w-full bg-gradient-to-r from-[#4285F4] via-[#EA4335] via-[#FBBC04] to-[#34A853] shrink-0" />
 
         {/* Modal Header */}
         <div className="bg-[#111215] px-6 py-5 border-b border-white/10 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#131722] border border-[#3186FF]/30 flex items-center justify-center text-[#3186FF] shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-[#131722] border border-[#3186FF]/30 flex items-center justify-center text-[#3186FF] shrink-0" aria-hidden="true">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-google-heading font-black text-lg sm:text-xl text-white">
+              <h3 id="privacy-modal-title" className="font-google-heading font-black text-lg sm:text-xl text-white">
                 מדיניות פרטיות
               </h3>
               <p className="text-xs text-gray-400 font-google-body">

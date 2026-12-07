@@ -35,7 +35,15 @@ export const Navbar: React.FC<NavbarProps> = ({
   };
 
   return (
-    <nav className="fixed top-0 left-0 right-0 bg-black z-50 border-b border-white/10">
+    <nav aria-label="ניווט ראשי" className="fixed top-0 left-0 right-0 bg-black z-50 border-b border-white/10">
+      {/* Skip to Main Content Link for Keyboard & Screen Reader Users */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:right-4 focus:z-[100] focus:bg-[#3186FF] focus:text-white focus:px-4 focus:py-2 focus:rounded-full focus:text-sm focus:font-google-body focus:font-semibold"
+      >
+        דלג לתוכן הראשי
+      </a>
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Brand Logo */}
         <div className="flex items-center">
@@ -91,16 +99,18 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="lg:hidden p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10"
-            aria-label="תפריט"
+            aria-label={mobileMenuOpen ? 'סגירת תפריט' : 'פתיחת תפריט'}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav-menu"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-5 h-5" aria-hidden="true" /> : <Menu className="w-5 h-5" aria-hidden="true" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-[#0B0C0E] border-b border-white/10 px-6 py-4 shadow-2xl text-right">
+        <div id="mobile-nav-menu" className="lg:hidden bg-[#0B0C0E] border-b border-white/10 px-6 py-4 shadow-2xl text-right">
           <div className="flex flex-col gap-3">
             {navLinks.map((link) => (
               <button

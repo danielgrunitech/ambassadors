@@ -21,7 +21,8 @@ export const PersonaCards: React.FC = () => {
             <div className="bg-[#131722] p-8 rounded-3xl shadow-xl border border-[#3186FF]/30 relative z-10 transition-transform duration-200 hover:-translate-y-1">
               <img
                 src="/smile-dark-emoticon.png"
-                alt="Smile"
+                alt=""
+                aria-hidden="true"
                 className="absolute -top-16 left-4 md:-top-20 md:left-8 w-20 h-20 md:w-28 md:h-28 z-20 drop-shadow-2xl transform -rotate-12 hidden md:block object-contain pointer-events-none"
               />
               <h3 className="font-google-heading font-bold text-2xl mb-4 text-white leading-tight">
@@ -46,7 +47,8 @@ export const PersonaCards: React.FC = () => {
             <div className="bg-[#111A14] p-8 rounded-3xl shadow-xl border border-emerald-500/30 relative z-10 transition-transform duration-200 hover:-translate-y-1">
               <img
                 src="/speaker-emoticon.png"
-                alt="Speaker"
+                alt=""
+                aria-hidden="true"
                 className="absolute -bottom-16 -right-12 md:-right-16 w-32 h-32 md:w-36 md:h-36 z-20 drop-shadow-2xl transform rotate-12 hidden md:block object-contain pointer-events-none"
               />
               <h3 className="font-google-heading font-bold text-2xl mb-4 text-white leading-tight">
