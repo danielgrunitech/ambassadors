@@ -66,10 +66,14 @@ export const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) =
               מפעלות המרכז הבינתחומי הרצליה בע"מ (להלן: "מפעלות", "אנו") מחויבת להגן על פרטיות משתמשי אתר האינטרנט של מפעלות בכתובת{' '}
               <a href="https://www.runi.ac.il/schools/high-tech/" target="_blank" rel="noreferrer" className="text-[#3186FF] underline">
                 <bdi dir="ltr">https://www.runi.ac.il/schools/high-tech/</bdi>
-              </a>{' '}
-              ו-
+              </a>
+              ,{' '}
               <a href="https://graitechschool.co.il/" target="_blank" rel="noreferrer" className="text-[#3186FF] underline">
                 <bdi dir="ltr">www.graitechschool.co.il</bdi>
+              </a>{' '}
+              ו-
+              <a href="https://gemini-ambassador-israel-phi.vercel.app/" target="_blank" rel="noreferrer" className="text-[#3186FF] underline">
+                <bdi dir="ltr">https://gemini-ambassador-israel-phi.vercel.app/</bdi>
               </a>{' '}
               ("האתר") ובכל השירותים המוצעים באתר האינטרנט עבור המשתמשים ("שירותי האתר" וה"משתמש/ים", "אתה" בהתאמה). מדיניות זו תחול גם מקום בו אתה מופנה אליה באופן ייעודי.
             </p>
