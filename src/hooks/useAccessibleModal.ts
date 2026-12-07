@@ -3,13 +3,15 @@ import { useEffect, useRef } from 'react';
 /**
  * Provides WCAG 2.1 AA dialog accessibility:
  * - Restores focus to the triggering element on close
- * - Moves initial focus inside the dialog
+ * - Moves initial focus inside the dialog on open
  * - Traps Tab / Shift+Tab navigation inside the dialog
  * - Closes on Escape and locks body scroll while open
  */
 export function useAccessibleModal(isOpen: boolean, onClose: () => void) {
   const modalRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -18,7 +20,7 @@ export function useAccessibleModal(isOpen: boolean, onClose: () => void) {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
-    // Focus the first focusable element inside the modal, or the modal container itself
+    // Focus the first focusable element inside the modal only when it opens
     const frameId = window.requestAnimationFrame(() => {
       const container = modalRef.current;
       if (!container) return;
@@ -35,7 +37,7 @@ export function useAccessibleModal(isOpen: boolean, onClose: () => void) {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         e.preventDefault();
-        onClose();
+        onCloseRef.current();
         return;
       }
 
@@ -75,7 +77,7 @@ export function useAccessibleModal(isOpen: boolean, onClose: () => void) {
         previousFocusRef.current.focus();
       }
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
   return modalRef;
 }
