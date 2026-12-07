@@ -453,57 +453,18 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                 {/* ================= חלק 1: נעים להכיר ☕ ================= */}
                 {currentStep === 1 && (
                   <div className="space-y-5 animate-in fade-in duration-200">
-                    {/* Brand Welcome Card */}
-                    <div className="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-sm relative overflow-hidden">
-                      <div className="h-1.5 w-full bg-gradient-to-r from-[#1a73e8] via-[#7C4DFF] to-[#EA4335] absolute top-0 left-0" />
-
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="space-y-2 flex-1">
-                          <div className="flex items-center gap-2">
-                            <span className="font-google-heading font-black text-[#1a73e8] text-xs tracking-wider uppercase">
-                              LOOK WHAT YOU CAN DO ✦
-                            </span>
-                            <span className="text-gray-300">•</span>
-                            <span className="text-xs text-gray-500 font-medium font-google-body">תוכנית שגרירי Gemini 2026</span>
-                          </div>
-
-                          <h4 className="text-xl sm:text-2xl font-google-heading font-black text-gray-900 tracking-tight">
-                            היי לשגרירי העתיד של Gemini! 🚀
-                          </h4>
-
-                          <p className="font-google-body text-sm text-gray-700 leading-relaxed pt-1">
-                            מוכנים להוביל, לחדש ולחבר קהילה שלמה של חובבי טכנולוגיה ו-AI? אם אתם נלהבים מהעולמות של Google ובינה מלאכותית, ורוצים להביא את האנרגיה הזו ישירות לקמפוס שלכם – הגעתם למקום הנכון.
-                          </p>
-
-                          <p className="font-google-body text-xs text-gray-500 leading-relaxed">
-                            אנחנו מחפשים את מחזור שגרירי הסטודנטים הבא של Google – סטודנטים יוזמים, סקרנים ומובילי דעה שמוכנים לצלול לעומק עולם ה-AI, לחבר את הקמפוס ולהביא את היצירתיות הייחודית שלהם לקדמת הבמה.
-                          </p>
-                        </div>
-
-                        {/* Nano Banana 3D Sticker Accent */}
-                        <div className="hidden sm:block shrink-0 pt-2">
-                          <img
-                            src="/speach-light-emoticon.png"
-                            alt=""
-                            aria-hidden="true"
-                            className="w-16 h-16 object-contain drop-shadow-md"
-                          />
-                        </div>
-                      </div>
-
-                      <div className="flex items-center gap-1.5 text-xs text-[#EA4335] font-medium pt-3 mt-3 border-t border-gray-100 font-google-body">
-                        <span>*</span>
-                        <span>מסמן שאלות חובה</span>
-                      </div>
-                    </div>
-
                     {/* Card A: פרטי קשר אישיים */}
                     <div className="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-sm space-y-5">
-                      <div className="flex items-center gap-2.5 pb-3 border-b border-gray-100">
-                        <span className="w-1.5 h-5 bg-[#1a73e8] rounded-full inline-block" />
-                        <h4 className="text-base font-google-heading font-bold text-gray-900">
-                          פרטי קשר ותקשורת
-                        </h4>
+                      <div className="flex items-center justify-between gap-2.5 pb-3 border-b border-gray-100">
+                        <div className="flex items-center gap-2.5">
+                          <span className="w-1.5 h-5 bg-[#1a73e8] rounded-full inline-block" />
+                          <h4 className="text-base font-google-heading font-bold text-gray-900">
+                            פרטי קשר ותקשורת
+                          </h4>
+                        </div>
+                        <span className="text-xs text-[#EA4335] font-medium font-google-body">
+                          * מסמן שאלות חובה
+                        </span>
                       </div>
 
                       <div className="grid sm:grid-cols-2 gap-5">
