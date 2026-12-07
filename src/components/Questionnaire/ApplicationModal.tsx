@@ -472,11 +472,11 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                           </h4>
 
                           <p className="font-google-body text-sm text-gray-700 leading-relaxed pt-1">
-                            מוכנים להוביל, לחדש ולחבר קהילה שלמה של חובבי טכנולוגיה ו-AI? אם אתם עפים על העולמות של Google ושל בינה מלאכותית, ורוצים להביא את האנרגיה הזו ישירות לקמפוס שלכם – הגעתם בדיוק למקום הנכון!
+                            מוכנים להוביל, לחדש ולחבר קהילה שלמה של חובבי טכנולוגיה ו-AI? אם אתם נלהבים מהעולמות של Google ובינה מלאכותית, ורוצים להביא את האנרגיה הזו ישירות לקמפוס שלכם – הגעתם למקום הנכון.
                           </p>
 
                           <p className="font-google-body text-xs text-gray-500 leading-relaxed">
-                            אנחנו מחפשים את מחזור שגרירי הסטודנטים הבא של Google – הטיפוסים שמזיזים עניינים, יזמים בנשמה ומובילי דעה שמוכנים לצלול לעומק ה-AI, לחבר את הקמפוס ולהביא את היצירתיות הייחודית שלהם לקדמת הבמה.
+                            אנחנו מחפשים את מחזור שגרירי הסטודנטים הבא של Google – סטודנטים יוזמים, סקרנים ומובילי דעה שמוכנים לצלול לעומק עולם ה-AI, לחבר את הקמפוס ולהביא את היצירתיות הייחודית שלהם לקדמת הבמה.
                           </p>
                         </div>
 
@@ -693,7 +693,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                           תחביבים ותחומי עניין (מעבר לספרי הלימוד!) <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
                         </label>
                         <p id="app-hobbies-hint" className="font-google-body text-xs text-gray-500 mb-2.5 leading-relaxed">
-                          מה עושה לכם את זה? בינג' סדרות, פרויקטים של קוד לתוך הלילה, יצירת תוכן ב-TikTok, או אימונים במכון? בא לנו לדעת!
+                          מה מעסיק אתכם בזמנכם הפנוי? מרתון סדרות, פרויקטים של קוד אל תוך הלילה, יצירת תוכן ב-TikTok או אימונים בחדר הכושר? נשמח להכיר אתכם טוב יותר.
                         </p>
                         <textarea
                           id="app-hobbies"
@@ -831,7 +831,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                           </h4>
 
                           <p className="font-google-body text-sm text-gray-700 leading-relaxed">
-                            בלי חפירות ומאמרים ארוכים – תראו לנו את הניסיון, היכולות והחשיבה המקורית שלכם דרך האתגרים הבאים:
+                            בלי תשובות ארוכות מדי – הציגו לנו את הניסיון, היכולות והחשיבה המקורית שלכם דרך האתגרים הבאים:
                           </p>
                         </div>
 
@@ -946,7 +946,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                         <div className="flex items-center gap-2.5">
                           <span className="w-1.5 h-5 bg-[#EA4335] rounded-full inline-block" />
                           <h5 className="font-google-heading font-bold text-base text-gray-900">
-                            אתגר 2: בדיקת וייב ויראלי (יוצרי התוכן) 📲
+                            אתגר 2: יצירת תוכן ונוכחות דיגיטלית (יוצרי התוכן) 📲
                           </h5>
                         </div>
                         <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-red-50 text-[#EA4335] border border-red-200 font-google-heading">
@@ -955,7 +955,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                       </div>
 
                       <p className="font-google-body text-xs text-gray-600 leading-relaxed">
-                        שתפו קישור לפוסט, סרטון (Reels / TikTok / LinkedIn) או תוכן שיצרתם בעבר שאתם ממש גאים בו:
+                        שתפו קישור לפוסט, סרטון (Reels / TikTok / LinkedIn) או תוכן שיצרתם בעבר ואתם גאים בו במיוחד:
                       </p>
 
                       <div>
@@ -982,7 +982,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                           aria-describedby={errors.viralContentDescription ? 'err-viralContentDescription' : undefined}
                           value={formData.viralContentDescription}
                           onChange={(e) => handleChange('viralContentDescription', e.target.value)}
-                          placeholder="התוכן עבד מעולה כי... והערך המרכזי שהקהל לקח ממנו היה..."
+                          placeholder="התוכן הצליח כי... והערך המרכזי שהקהל קיבל ממנו היה..."
                           className="w-full p-4 rounded-2xl border border-gray-300 hover:border-gray-400 focus:border-[#EA4335] focus:ring-4 focus:ring-red-500/10 bg-gray-50/50 hover:bg-white focus:bg-white text-gray-900 text-sm leading-relaxed outline-none font-google-body placeholder-gray-400"
                         />
                         <div className="flex items-center justify-between mt-1 text-[11px] text-gray-400 font-google-body">
@@ -1060,7 +1060,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
 
                       <div>
                         <label htmlFor="app-campusPopUpIdea" className="block text-sm font-google-heading font-medium text-gray-800 mb-1">
-                          מה הרעיון, איך הוא נראה בפועל, ומה יגרום לסטודנטים לעצור הכל ולהשתתף? (זקקו את זה ל-2–4 משפטים חדים!) <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
+                          מה הרעיון, איך הוא נראה בפועל ומה יגרום לסטודנטים לעצור ולהשתתף? (נסחו ב-2–4 משפטים ממוקדים) <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
                         </label>
                         <textarea
                           id="app-campusPopUpIdea"
@@ -1157,7 +1157,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                         <div className="flex items-start justify-between gap-4">
                           <div className="space-y-1">
                             <h5 className="font-google-heading font-bold text-sm text-gray-900">
-                              אל תתביישו מהמצלמה! העלו סרטון קצר (60–90 שניות) בקישור פתוח:
+                              העלו סרטון היכרות קצר (60–90 שניות) בקישור פתוח:
                             </h5>
                             <p className="font-google-body text-xs text-gray-600">
                               קישור פתוח ב-Google Drive / YouTube Unlisted / TikTok / Reels הכולל:
@@ -1173,13 +1173,13 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
 
                         <div className="space-y-2 text-xs text-gray-700 bg-white p-4 rounded-xl border border-gray-200 font-google-body">
                           <div>
-                            <strong className="text-gray-900">• חלק א': היכרות מהירה</strong> — מי אתם ומה האנרגיה והוייב שאתם מביאים לשולחן?
+                            <strong className="text-gray-900">• חלק א': היכרות מהירה</strong> — מי אתם ומה האנרגיה והגישה שאתם מביאים איתכם?
                           </div>
                           <div>
-                            <strong className="text-gray-900">• חלק ב': ה-Study Hack שלכם ב-AI</strong> — תספרו לנו על Gemini / Gemini Notebook Study Hack חכם, פרקטי ומפתיע שפותר משימה אקדמית אמיתית, אתגר לימודי, או באג בקוד.
+                            <strong className="text-gray-900">• חלק ב': ה-Study Hack שלכם ב-AI</strong> — ספרו לנו על טיפ או שימוש חכם ופרקטי ב-Gemini או ב-Gemini Notebook (Study Hack) שפותר משימה אקדמית אמיתית, אתגר לימודי או תקלה בקוד.
                           </div>
                           <div className="text-amber-700 font-semibold pt-1 border-t border-gray-200">
-                            💡 טיפ ובונוס למעזים: יתרון למי שישלבו בסרטון גם הדגמה בלייב על המסך!
+                            💡 טיפ חשוב: יתרון למי שישלבו בסרטון גם הדגמה חיה על המסך.
                           </div>
                         </div>
                       </div>
