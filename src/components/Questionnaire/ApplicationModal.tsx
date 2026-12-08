@@ -154,10 +154,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
 
     if (step === 2) {
       if (!formData.canvasCampusProblem.trim()) {
-        newErrors.canvasCampusProblem = 'נא לתאר את הבעיה או הצורך בקמפוס (אתגר 1)';
-      }
-      if (!formData.canvasSolutionDetails.trim()) {
-        newErrors.canvasSolutionDetails = 'נא להסביר כיצד הכלי ב-Canvas יעבוד (אתגר 1)';
+        newErrors.canvasCampusProblem = 'נא לתאר את הבעיה בקמפוס ואת הפתרון בעזרת Gemini (אתגר 1)';
       }
       if (!formData.viralContentDescription.trim()) {
         newErrors.viralContentDescription = 'נא לפרט מה הפך את התוכן למוצלח ואיזה ערך הקהל קיבל (אתגר 2)';
@@ -838,22 +835,22 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
 
                       <div>
                         <label htmlFor="app-canvasCampusProblem" className="block text-sm font-google-heading font-medium text-gray-800 mb-1">
-                          1. מה הבעיה או הצורך בקמפוס שאתם רוצים לפתור? <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
+                          איזו בעיה או צורך בקמפוס הייתם רוצים לפתור בעזרת Gemini, ואיך הפתרון שלכם היה עובד בפועל? <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
                         </label>
                         <p className="font-google-body text-xs text-gray-500 mb-2">
-                          (לדוגמה: מחולל סימולציות מבחן למשפטים/רפואה, מפת דרכים לסיכום מאמרים אקדמיים, כלי הרשמה מהיר לאירוע חברתי, או לוח משימות אינטראקטיבי לעבודה קבוצתית).
+                          תארו את הצורך או האתגר של הסטודנטים (לדוגמה: הכנה למבחנים, סיכום מאמרים אקדמיים, ארגון עבודה קבוצתית או הרשמה לאירוע), והסבירו איך הייתם רותמים את היכולות של Gemini כדי לפתור אותו.
                         </p>
                         <textarea
                           id="app-canvasCampusProblem"
-                          rows={2}
-                          maxLength={400}
+                          rows={4}
+                          maxLength={900}
                           required
                           aria-required="true"
                           aria-invalid={Boolean(errors.canvasCampusProblem)}
                           aria-describedby={errors.canvasCampusProblem ? 'err-canvasCampusProblem' : undefined}
                           value={formData.canvasCampusProblem}
                           onChange={(e) => handleChange('canvasCampusProblem', e.target.value)}
-                          placeholder="הבעיה שאני רוצה לפתור בקמפוס היא..."
+                          placeholder="הבעיה בקמפוס היא... והפתרון שלי באמצעות Gemini יעבוד כך..."
                           className="w-full p-4 rounded-2xl border border-gray-300 hover:border-gray-400 focus:border-[#1a73e8] focus:ring-4 focus:ring-blue-500/10 bg-gray-50/50 hover:bg-white focus:bg-white text-gray-900 text-sm leading-relaxed outline-none font-google-body placeholder-gray-400"
                         />
                         <div className="flex items-center justify-between mt-1 text-[11px] text-gray-400 font-google-body">
@@ -862,40 +859,8 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                           ) : (
                             <span />
                           )}
-                          <span className={formData.canvasCampusProblem.length >= 400 ? 'text-[#EA4335] font-semibold' : ''}>
-                            {formData.canvasCampusProblem.length} / 400 תווים
-                          </span>
-                        </div>
-                      </div>
-
-                      <div>
-                        <label htmlFor="app-canvasSolutionDetails" className="block text-sm font-google-heading font-medium text-gray-800 mb-1">
-                          2. איך הפתרון שלכם ב-Gemini יעבוד בפועל, ומה הופך אותו למיוחד? <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
-                        </label>
-                        <p className="font-google-body text-xs text-gray-500 mb-2">
-                          איך הסטודנטים ישתמשו ב-Gemini, אילו הנחיות (פרומפטים) או יכולות של Gemini תרתמו למשימה, ואיזה ערך מוסף זה ייתן להם בחיי היום-יום בקמפוס?
-                        </p>
-                        <textarea
-                          id="app-canvasSolutionDetails"
-                          rows={3}
-                          maxLength={700}
-                          required
-                          aria-required="true"
-                          aria-invalid={Boolean(errors.canvasSolutionDetails)}
-                          aria-describedby={errors.canvasSolutionDetails ? 'err-canvasSolutionDetails' : undefined}
-                          value={formData.canvasSolutionDetails}
-                          onChange={(e) => handleChange('canvasSolutionDetails', e.target.value)}
-                          placeholder="הפתרון שלי משתמש ב-Gemini כדי... הסטודנטים יזינו... וזה יעזור להם בקמפוס כי..."
-                          className="w-full p-4 rounded-2xl border border-gray-300 hover:border-gray-400 focus:border-[#1a73e8] focus:ring-4 focus:ring-blue-500/10 bg-gray-50/50 hover:bg-white focus:bg-white text-gray-900 text-sm leading-relaxed outline-none font-google-body placeholder-gray-400"
-                        />
-                        <div className="flex items-center justify-between mt-1 text-[11px] text-gray-400 font-google-body">
-                          {errors.canvasSolutionDetails ? (
-                            <p id="err-canvasSolutionDetails" role="alert" className="text-xs text-[#EA4335] font-medium">{errors.canvasSolutionDetails}</p>
-                          ) : (
-                            <span />
-                          )}
-                          <span className={formData.canvasSolutionDetails.length >= 700 ? 'text-[#EA4335] font-semibold' : ''}>
-                            {formData.canvasSolutionDetails.length} / 700 תווים
+                          <span className={formData.canvasCampusProblem.length >= 900 ? 'text-[#EA4335] font-semibold' : ''}>
+                            {formData.canvasCampusProblem.length} / 900 תווים
                           </span>
                         </div>
                       </div>
