@@ -37,6 +37,27 @@ export const DIGITAL_PLATFORMS = [
   "אחר"
 ];
 
+export const AI_USAGE_FREQUENCIES = [
+  "כל יום",
+  "כמה פעמים בשבוע",
+  "מדי פעם",
+  "כמעט לא"
+];
+
+export const GOOGLE_AI_TOOLS = [
+  "Gemini",
+  "NotebookLM",
+  "Google AI Studio",
+  "Gemini ב-Workspace (Docs / Gmail)",
+  "עדיין לא יצא לי להשתמש"
+];
+
+export const ATTENDANCE_OPTIONS = [
+  "כן",
+  "לא בטוח/ה",
+  "לא"
+];
+
 export const FIELDS_OF_STUDY = [
   "מדעי המחשב / הנדסת תוכנה",
   "מדעי הנתונים ו-AI (Data Science)",

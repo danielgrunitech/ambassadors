@@ -16,7 +16,10 @@ import {
   ISRAELI_INSTITUTIONS,
   STUDY_YEARS,
   FIELDS_OF_STUDY,
-  DIGITAL_PLATFORMS
+  DIGITAL_PLATFORMS,
+  AI_USAGE_FREQUENCIES,
+  GOOGLE_AI_TOOLS,
+  ATTENDANCE_OPTIONS
 } from '../../data/content';
 import {
   getDraft,
@@ -41,9 +44,9 @@ interface ApplicationModalProps {
 const TOTAL_STEPS = 3;
 
 const STEP_DEFINITIONS = [
-  { step: 1, title: '01', label: 'נעים להכיר ☕', subtitle: 'פרטים אישיים ואקדמיים' },
-  { step: 2, title: '02', label: 'הניצוץ שלכם ✨', subtitle: '4 אתגרי יצירתיות ו-AI' },
-  { step: 3, title: '03', label: 'רגע הפיץ\' 🎙️', subtitle: 'סרטון קצר והגשה' },
+  { step: 1, title: '01', label: 'פרטים אישיים ו-AI', subtitle: 'פרטים אישיים ושימוש ב-AI' },
+  { step: 2, title: '02', label: 'הרעיונות וההובלה', subtitle: 'הרעיונות, התוכן וההובלה שלכם' },
+  { step: 3, title: '03', label: 'הפיץ\' ואישורים', subtitle: 'סרטון, זמינות ואישור תנאים' },
 ];
 
 export const ApplicationModal: React.FC<ApplicationModalProps> = ({
@@ -114,6 +117,39 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
       saveDraft(updated);
       return updated;
     });
+    if (errors.preferredPlatforms) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next.preferredPlatforms;
+        return next;
+      });
+    }
+  };
+
+  const toggleGoogleAiTool = (tool: string) => {
+    const noneOption = 'עדיין לא יצא לי להשתמש';
+    setFormData((prev) => {
+      const currentList = prev.googleAiToolsUsed || [];
+      let updatedList: string[];
+      if (tool === noneOption) {
+        updatedList = currentList.includes(noneOption) ? [] : [noneOption];
+      } else {
+        const withoutNone = currentList.filter((t) => t !== noneOption);
+        updatedList = withoutNone.includes(tool)
+          ? withoutNone.filter((t) => t !== tool)
+          : [...withoutNone, tool];
+      }
+      const updated = { ...prev, googleAiToolsUsed: updatedList };
+      saveDraft(updated);
+      return updated;
+    });
+    if (errors.googleAiToolsUsed) {
+      setErrors((prev) => {
+        const next = { ...prev };
+        delete next.googleAiToolsUsed;
+        return next;
+      });
+    }
   };
 
   const validateStep = (step: number): boolean => {
@@ -128,7 +164,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
         newErrors.idNumber = 'מספר תעודת זהות לא תקין (עד 9 ספרות)';
       }
       if (!formData.phone.trim()) {
-        newErrors.phone = 'נא להזין מספר טלפון נייד (לוואטסאפ)';
+        newErrors.phone = 'נא להזין מספר טלפון נייד';
       }
       if (!formData.email.trim()) {
         newErrors.email = 'נא להזין כתובת דוא"ל';
@@ -147,8 +183,23 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
       if (!formData.hobbiesAndInterests.trim()) {
         newErrors.hobbiesAndInterests = 'ספרו לנו קצת על התחביבים ותחומי העניין שלכם!';
       }
+      if (!formData.preferredPlatforms || formData.preferredPlatforms.length === 0) {
+        newErrors.preferredPlatforms = 'נא לבחור לפחות פלטפורמה אחת שבה אתם אוהבים לשתף תוכן';
+      }
       if (formData.preferredPlatforms?.includes('אחר') && !formData.customPlatform?.trim()) {
         newErrors.customPlatform = 'נא לציין היכן אתם אוהבים לפרסם תוכן';
+      }
+      if (!formData.linkedInUrl?.trim()) {
+        newErrors.linkedInUrl = 'נא לצרף קישור לפרופיל LinkedIn';
+      }
+      if (!formData.aiUsageFrequency?.trim()) {
+        newErrors.aiUsageFrequency = 'נא לבחור תדירות שימוש בכלי AI';
+      }
+      if (!formData.googleAiToolsUsed || formData.googleAiToolsUsed.length === 0) {
+        newErrors.googleAiToolsUsed = 'נא לבחור לפחות אפשרות אחת';
+      }
+      if (!formData.bestStudyAiUse?.trim()) {
+        newErrors.bestStudyAiUse = 'נא לספר בקצרה על שימוש ב-AI שעזר לכם בלימודים';
       }
     }
 
@@ -170,6 +221,9 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
     if (step === 3) {
       if (!formData.videoPitchUrl.trim()) {
         newErrors.videoPitchUrl = 'נא לצרף קישור לסרטון הפיץ\' (60–90 שניות)';
+      }
+      if (!formData.canAttendAllMeetings?.trim()) {
+        newErrors.canAttendAllMeetings = 'נא לבחור תשובה לגבי ההשתתפות במפגשי התוכנית';
       }
       if (!formData.agreedToTerms) {
         newErrors.agreedToTerms = 'יש לאשר את תנאי התוכנית להגשת המועמדות';
@@ -485,7 +539,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                         {/* Phone */}
                         <div>
                           <label htmlFor="app-phone" className="block text-sm font-google-heading font-medium text-gray-800 mb-1.5">
-                            מספר טלפון נייד (לוואטסאפ) <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
+                            מספר טלפון נייד <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
                           </label>
                           <input
                             id="app-phone"
@@ -678,11 +732,10 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                       {/* Digital Platforms Filter Chips */}
                       <div>
                         <label className="block text-sm font-google-heading font-medium text-gray-800 mb-1">
-                          איפה אתם הכי אוהבים לשתף מחשבות ויצירות שלכם ברשת?
-                          <span className="text-xs text-gray-500 font-normal mr-1.5">(אופציונלי אך מומלץ)</span>
+                          איפה אתם הכי אוהבים לשתף מחשבות ויצירות שלכם ברשת? <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
                         </label>
                         <p className="font-google-body text-xs text-gray-500 mb-3">
-                          בלוג, YouTube, LinkedIn, Instagram, TikTok, GitHub, אתר אישי או כל מקום אחר שבו הנוכחות הדיגיטלית שלכם בולטת.
+                          LinkedIn, TikTok, Instagram, YouTube, GitHub, בלוג אישי, אתר אישי או כל מקום אחר.
                         </p>
                         <div className="flex flex-wrap gap-2">
                           {DIGITAL_PLATFORMS.map((plat) => {
@@ -692,6 +745,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                                 key={plat}
                                 type="button"
                                 onClick={() => togglePlatform(plat)}
+                                aria-pressed={Boolean(isSelected)}
                                 className={`px-4 py-2 rounded-full text-xs transition-all duration-150 cursor-pointer flex items-center gap-1.5 ${
                                   isSelected
                                     ? 'bg-blue-50 text-[#1a73e8] border border-[#1a73e8] font-google-heading font-semibold shadow-xs'
@@ -704,6 +758,9 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                             );
                           })}
                         </div>
+                        {errors.preferredPlatforms && (
+                          <p id="err-preferredPlatforms" role="alert" className="text-xs text-[#EA4335] mt-2 font-medium">{errors.preferredPlatforms}</p>
+                        )}
 
                         {formData.preferredPlatforms?.includes('אחר') && (
                           <div className="mt-3">
@@ -725,39 +782,171 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                       </div>
 
                       {/* Social Media Links */}
-                      <div className="pt-2 border-t border-gray-100">
+                      <div className="pt-3 border-t border-gray-100">
                         <label className="block text-sm font-google-heading font-medium text-gray-800 mb-3">
-                          קישורים לפרופילים ברשתות החברתיות (מומלץ):
+                          קישורים לפרופילים ברשתות החברתיות:
                         </label>
                         <div className="grid sm:grid-cols-2 gap-3.5">
-                          <input
-                            type="url"
-                            value={formData.linkedInUrl || ''}
-                            onChange={(e) => handleChange('linkedInUrl', e.target.value)}
-                            placeholder="פרופיל LinkedIn"
-                            className="w-full px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 focus:border-[#1a73e8] focus:ring-2 focus:ring-blue-500/10 bg-gray-50/50 hover:bg-white focus:bg-white text-xs text-gray-900 outline-none font-google-body placeholder-gray-400"
-                          />
-                          <input
-                            type="url"
-                            value={formData.tiktokUrl || ''}
-                            onChange={(e) => handleChange('tiktokUrl', e.target.value)}
-                            placeholder="פרופיל TikTok"
-                            className="w-full px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 focus:border-[#1a73e8] focus:ring-2 focus:ring-blue-500/10 bg-gray-50/50 hover:bg-white focus:bg-white text-xs text-gray-900 outline-none font-google-body placeholder-gray-400"
-                          />
-                          <input
-                            type="url"
-                            value={formData.instagramUrl || ''}
-                            onChange={(e) => handleChange('instagramUrl', e.target.value)}
-                            placeholder="פרופיל Instagram"
-                            className="w-full px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 focus:border-[#1a73e8] focus:ring-2 focus:ring-blue-500/10 bg-gray-50/50 hover:bg-white focus:bg-white text-xs text-gray-900 outline-none font-google-body placeholder-gray-400"
-                          />
-                          <input
-                            type="url"
-                            value={formData.youtubeUrl || ''}
-                            onChange={(e) => handleChange('youtubeUrl', e.target.value)}
-                            placeholder="YouTube / GitHub / אתר אישי"
-                            className="w-full px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 focus:border-[#1a73e8] focus:ring-2 focus:ring-blue-500/10 bg-gray-50/50 hover:bg-white focus:bg-white text-xs text-gray-900 outline-none font-google-body placeholder-gray-400"
-                          />
+                          <div>
+                            <label htmlFor="app-linkedInUrl" className="block text-xs font-google-heading font-medium text-gray-700 mb-1">
+                              פרופיל LinkedIn <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
+                            </label>
+                            <input
+                              id="app-linkedInUrl"
+                              type="url"
+                              required
+                              aria-required="true"
+                              aria-invalid={Boolean(errors.linkedInUrl)}
+                              aria-describedby={errors.linkedInUrl ? 'err-linkedInUrl' : undefined}
+                              value={formData.linkedInUrl || ''}
+                              onChange={(e) => handleChange('linkedInUrl', e.target.value)}
+                              placeholder="https://linkedin.com/in/..."
+                              className="w-full px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 focus:border-[#1a73e8] focus:ring-2 focus:ring-blue-500/10 bg-gray-50/50 hover:bg-white focus:bg-white text-xs text-gray-900 outline-none font-google-body placeholder-gray-400"
+                            />
+                            {errors.linkedInUrl && (
+                              <p id="err-linkedInUrl" role="alert" className="text-xs text-[#EA4335] mt-1 font-medium">{errors.linkedInUrl}</p>
+                            )}
+                          </div>
+                          <div>
+                            <label htmlFor="app-tiktokUrl" className="block text-xs font-google-heading font-medium text-gray-700 mb-1">
+                              פרופיל TikTok <span className="text-gray-400 font-normal">(אופציונלי)</span>
+                            </label>
+                            <input
+                              id="app-tiktokUrl"
+                              type="url"
+                              value={formData.tiktokUrl || ''}
+                              onChange={(e) => handleChange('tiktokUrl', e.target.value)}
+                              placeholder="https://tiktok.com/@..."
+                              className="w-full px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 focus:border-[#1a73e8] focus:ring-2 focus:ring-blue-500/10 bg-gray-50/50 hover:bg-white focus:bg-white text-xs text-gray-900 outline-none font-google-body placeholder-gray-400"
+                            />
+                          </div>
+                          <div>
+                            <label htmlFor="app-instagramUrl" className="block text-xs font-google-heading font-medium text-gray-700 mb-1">
+                              פרופיל Instagram <span className="text-gray-400 font-normal">(אופציונלי)</span>
+                            </label>
+                            <input
+                              id="app-instagramUrl"
+                              type="url"
+                              value={formData.instagramUrl || ''}
+                              onChange={(e) => handleChange('instagramUrl', e.target.value)}
+                              placeholder="https://instagram.com/..."
+                              className="w-full px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 focus:border-[#1a73e8] focus:ring-2 focus:ring-blue-500/10 bg-gray-50/50 hover:bg-white focus:bg-white text-xs text-gray-900 outline-none font-google-body placeholder-gray-400"
+                            />
+                          </div>
+                          <div>
+                            <label htmlFor="app-youtubeUrl" className="block text-xs font-google-heading font-medium text-gray-700 mb-1">
+                              YouTube / GitHub / אתר אישי <span className="text-gray-400 font-normal">(אופציונלי)</span>
+                            </label>
+                            <input
+                              id="app-youtubeUrl"
+                              type="url"
+                              value={formData.youtubeUrl || ''}
+                              onChange={(e) => handleChange('youtubeUrl', e.target.value)}
+                              placeholder="https://..."
+                              className="w-full px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 focus:border-[#1a73e8] focus:ring-2 focus:ring-blue-500/10 bg-gray-50/50 hover:bg-white focus:bg-white text-xs text-gray-900 outline-none font-google-body placeholder-gray-400"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Card D: שימוש ב-AI */}
+                    <div className="bg-white rounded-3xl border border-gray-200 p-6 sm:p-7 shadow-sm space-y-5">
+                      <div className="flex items-center gap-2.5 pb-3 border-b border-gray-100">
+                        <span className="w-7 h-7 rounded-lg bg-green-50 text-[#34A853] font-google-heading font-bold text-xs flex items-center justify-center">ד</span>
+                        <h4 className="font-google-heading font-bold text-base text-gray-900">שימוש ב-AI</h4>
+                      </div>
+
+                      {/* AI Usage Frequency */}
+                      <div>
+                        <label className="block text-sm font-google-heading font-medium text-gray-800 mb-2">
+                          באיזו תדירות את/ה משתמש/ת בכלי AI? <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
+                        </label>
+                        <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="תדירות שימוש בכלי AI">
+                          {AI_USAGE_FREQUENCIES.map((freq) => {
+                            const isSelected = formData.aiUsageFrequency === freq;
+                            return (
+                              <button
+                                key={freq}
+                                type="button"
+                                role="radio"
+                                aria-checked={isSelected}
+                                onClick={() => handleChange('aiUsageFrequency', freq)}
+                                className={`px-4 py-2 rounded-full text-xs transition-all duration-150 cursor-pointer flex items-center gap-1.5 ${
+                                  isSelected
+                                    ? 'bg-blue-50 text-[#1a73e8] border border-[#1a73e8] font-google-heading font-semibold shadow-xs'
+                                    : 'bg-gray-100 text-gray-700 border border-gray-200 hover:bg-gray-200/80 font-google-heading font-medium'
+                                }`}
+                              >
+                                {isSelected && <Check className="w-3.5 h-3.5 text-[#1a73e8] stroke-[2.5]" />}
+                                <span>{freq}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {errors.aiUsageFrequency && (
+                          <p id="err-aiUsageFrequency" role="alert" className="text-xs text-[#EA4335] mt-2 font-medium">{errors.aiUsageFrequency}</p>
+                        )}
+                      </div>
+
+                      {/* Google AI Tools Used */}
+                      <div>
+                        <label className="block text-sm font-google-heading font-medium text-gray-800 mb-2">
+                          באילו כלי AI של Google את/ה משתמש/ת? <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
+                        </label>
+                        <div className="flex flex-wrap gap-2">
+                          {GOOGLE_AI_TOOLS.map((tool) => {
+                            const isSelected = formData.googleAiToolsUsed?.includes(tool);
+                            return (
+                              <button
+                                key={tool}
+                                type="button"
+                                aria-pressed={Boolean(isSelected)}
+                                onClick={() => toggleGoogleAiTool(tool)}
+                                className={`px-4 py-2 rounded-full text-xs transition-all duration-150 cursor-pointer flex items-center gap-1.5 ${
+                                  isSelected
+                                    ? 'bg-blue-50 text-[#1a73e8] border border-[#1a73e8] font-google-heading font-semibold shadow-xs'
+                                    : 'bg-gray-100 text-gray-700 border border-gray-200 hover:bg-gray-200/80 font-google-heading font-medium'
+                                }`}
+                              >
+                                {isSelected ? <Check className="w-3.5 h-3.5 text-[#1a73e8] stroke-[2.5]" /> : <span className="text-gray-400">+</span>}
+                                <span>{tool}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {errors.googleAiToolsUsed && (
+                          <p id="err-googleAiToolsUsed" role="alert" className="text-xs text-[#EA4335] mt-2 font-medium">{errors.googleAiToolsUsed}</p>
+                        )}
+                      </div>
+
+                      {/* Best Study AI Use */}
+                      <div>
+                        <label htmlFor="app-bestStudyAiUse" className="block text-sm font-google-heading font-medium text-gray-800 mb-1.5">
+                          ספרו בקצרה על שימוש ב-AI שהכי עזר לכם בלימודים (עד 3 שורות) <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
+                        </label>
+                        <textarea
+                          id="app-bestStudyAiUse"
+                          rows={3}
+                          maxLength={350}
+                          required
+                          aria-required="true"
+                          aria-invalid={Boolean(errors.bestStudyAiUse)}
+                          aria-describedby={errors.bestStudyAiUse ? 'err-bestStudyAiUse' : undefined}
+                          value={formData.bestStudyAiUse || ''}
+                          onChange={(e) => handleChange('bestStudyAiUse', e.target.value)}
+                          placeholder="לדוגמה: העליתי סיכומי הרצאות ל-NotebookLM ובניתי לי מדריך חזרה למבחן..."
+                          className="w-full p-4 rounded-2xl border border-gray-300 hover:border-gray-400 focus:border-[#1a73e8] focus:ring-4 focus:ring-blue-500/10 bg-gray-50/50 hover:bg-white focus:bg-white text-gray-900 text-sm leading-relaxed transition-all outline-none font-google-body placeholder-gray-400"
+                        />
+                        <div className="flex items-center justify-between mt-1 text-[11px] text-gray-400 font-google-body">
+                          {errors.bestStudyAiUse ? (
+                            <p id="err-bestStudyAiUse" role="alert" className="text-xs text-[#EA4335] font-medium">{errors.bestStudyAiUse}</p>
+                          ) : (
+                            <span />
+                          )}
+                          <span className={(formData.bestStudyAiUse?.length || 0) >= 350 ? 'text-[#EA4335] font-semibold' : ''}>
+                            {formData.bestStudyAiUse?.length || 0} / 350 תווים
+                          </span>
                         </div>
                       </div>
                     </div>
@@ -778,11 +967,11 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                               SPARK IDEAS ✦ חלק 2
                             </span>
                             <span className="text-gray-300">•</span>
-                            <span className="text-xs text-gray-500 font-medium font-google-body">5 אתגרי עומק</span>
+                            <span className="text-xs text-gray-500 font-medium font-google-body">4 אתגרי עומק</span>
                           </div>
 
                           <h4 className="text-xl sm:text-2xl font-google-heading font-black text-gray-900 tracking-tight flex items-center gap-2">
-                            <span>תראו לנו את הניצוץ שלכם! ✨</span>
+                            <span>הרעיונות, התוכן וההובלה שלכם</span>
                           </h4>
 
                           <p className="font-google-body text-sm text-gray-700 leading-relaxed">
@@ -1091,45 +1280,83 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                     </div>
 
                     {/* Terms & Consent Card */}
-                    <div className="bg-white rounded-3xl border border-gray-200 p-6 sm:p-7 shadow-sm space-y-4">
-                      <label className="flex items-start gap-3 cursor-pointer">
-                        <input
-                          type="checkbox"
-                          checked={formData.agreedToTerms}
-                          onChange={(e) => handleChange('agreedToTerms', e.target.checked)}
-                          className="mt-1 w-4 h-4 rounded text-[#1a73e8] focus:ring-blue-500/30 cursor-pointer bg-gray-50 border-gray-300"
-                        />
-                        <span className="font-google-body text-xs text-gray-700 leading-relaxed select-none">
-                          אני מאשר/ת שהפרטים שמילאתי נכונים ומדויקים, מסכים/ה ל
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              e.stopPropagation();
-                              onOpenTerms?.();
-                            }}
-                            className="text-[#1a73e8] underline hover:text-blue-700 mx-1 font-medium inline"
-                          >
-                            תנאי השימוש
-                          </button>
-                          ול
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              e.stopPropagation();
-                              onOpenPrivacy?.();
-                            }}
-                            className="text-[#1a73e8] underline hover:text-blue-700 mx-1 font-medium inline"
-                          >
-                            מדיניות הפרטיות
-                          </button>
-                          של התוכנית (לרבות אחסון המידע במערכות גרוניטק ומחיקת נתוני מועמדים שלא יתקבלו בתוך 60 ימים), ומביע/ה את נכונותי לקחת חלק פעיל בתוכנית שגרירי Google Student Ambassadors בישראל לשנת 2026.
-                        </span>
-                      </label>
-                      {errors.agreedToTerms && (
-                        <p id="err-agreedToTerms" role="alert" className="text-xs text-[#EA4335] mt-1 font-medium">{errors.agreedToTerms}</p>
-                      )}
+                    <div className="bg-white rounded-3xl border border-gray-200 p-6 sm:p-7 shadow-sm space-y-5">
+                      <h4 className="font-google-heading font-bold text-base text-gray-900 pb-3 border-b border-gray-100">
+                        אישורי השתתפות ומדיניות פרטיות
+                      </h4>
+
+                      {/* Attendance Screening Question */}
+                      <div>
+                        <label className="block text-sm font-google-heading font-medium text-gray-800 mb-2.5">
+                          התוכנית כוללת 5 מפגשים לאורך סמסטר ב' (מרץ עד יוני 2027). האם תוכל/י להשתתף בכולם? <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
+                        </label>
+                        <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="אישור השתתפות ב-5 מפגשי התוכנית">
+                          {ATTENDANCE_OPTIONS.map((option) => {
+                            const isSelected = formData.canAttendAllMeetings === option;
+                            return (
+                              <button
+                                key={option}
+                                type="button"
+                                role="radio"
+                                aria-checked={isSelected}
+                                onClick={() => handleChange('canAttendAllMeetings', option)}
+                                className={`px-4 py-2 rounded-full text-xs transition-all duration-150 cursor-pointer flex items-center gap-1.5 ${
+                                  isSelected
+                                    ? 'bg-blue-50 text-[#1a73e8] border border-[#1a73e8] font-google-heading font-semibold shadow-xs'
+                                    : 'bg-gray-100 text-gray-700 border border-gray-200 hover:bg-gray-200/80 font-google-heading font-medium'
+                                }`}
+                              >
+                                {isSelected && <Check className="w-3.5 h-3.5 text-[#1a73e8] stroke-[2.5]" />}
+                                <span>{option}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {errors.canAttendAllMeetings && (
+                          <p id="err-canAttendAllMeetings" role="alert" className="text-xs text-[#EA4335] mt-2 font-medium">{errors.canAttendAllMeetings}</p>
+                        )}
+                      </div>
+
+                      <div className="pt-3 border-t border-gray-100">
+                        <label className="flex items-start gap-3 cursor-pointer">
+                          <input
+                            type="checkbox"
+                            checked={formData.agreedToTerms}
+                            onChange={(e) => handleChange('agreedToTerms', e.target.checked)}
+                            className="mt-1 w-4 h-4 rounded text-[#1a73e8] focus:ring-blue-500/30 cursor-pointer bg-gray-50 border-gray-300"
+                          />
+                          <span className="font-google-body text-xs text-gray-700 leading-relaxed select-none">
+                            אני מאשר/ת שהפרטים שמילאתי נכונים ומדויקים, מסכים/ה ל
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                onOpenTerms?.();
+                              }}
+                              className="text-[#1a73e8] underline hover:text-blue-700 mx-1 font-medium inline"
+                            >
+                              תנאי השימוש
+                            </button>
+                            ול
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                e.stopPropagation();
+                                onOpenPrivacy?.();
+                              }}
+                              className="text-[#1a73e8] underline hover:text-blue-700 mx-1 font-medium inline"
+                            >
+                              מדיניות הפרטיות
+                            </button>
+                            של התוכנית (לרבות אחסון המידע במערכות גרוניטק ומחיקת נתוני מועמדים שלא יתקבלו בתוך 60 ימים), ומביע/ה את נכונותי לקחת חלק פעיל בתוכנית שגרירי Google Student Ambassadors בישראל לשנת 2026.
+                          </span>
+                        </label>
+                        {errors.agreedToTerms && (
+                          <p id="err-agreedToTerms" role="alert" className="text-xs text-[#EA4335] mt-1 font-medium">{errors.agreedToTerms}</p>
+                        )}
+                      </div>
                     </div>
                   </div>
                 )}

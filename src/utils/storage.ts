@@ -24,6 +24,11 @@ export const INITIAL_FORM_DATA: ApplicationFormData = {
   instagramUrl: '',
   youtubeUrl: '',
 
+  // שימוש ב-AI
+  aiUsageFrequency: '',
+  googleAiToolsUsed: [],
+  bestStudyAiUse: '',
+
   // חלק 2: תראו לנו את הניצוץ שלכם! ✨
   canvasCampusProblem: '',
   canvasSolutionDetails: '',
@@ -36,6 +41,7 @@ export const INITIAL_FORM_DATA: ApplicationFormData = {
   // חלק 3: רגע הפיץ' 🎙️
   videoPitchUrl: '',
   studyHackSummary: '',
+  canAttendAllMeetings: '',
   agreedToTerms: false,
 };
 
@@ -86,6 +92,13 @@ export const sendToSupabase = async (record: SubmissionRecord): Promise<boolean>
       p === 'אחר' && record.customPlatform?.trim() ? `אחר: ${record.customPlatform.trim()}` : p
     );
 
+    const aiSummaryParts = [
+      record.aiUsageFrequency ? `תדירות AI: ${record.aiUsageFrequency}` : '',
+      record.googleAiToolsUsed?.length ? `כלי Google AI: ${record.googleAiToolsUsed.join(', ')}` : '',
+      record.bestStudyAiUse?.trim() ? `שימוש שעזר בלימודים: ${record.bestStudyAiUse.trim()}` : '',
+      record.canAttendAllMeetings ? `השתתפות ב-5 מפגשים: ${record.canAttendAllMeetings}` : '',
+    ].filter(Boolean);
+
     const basePayload = {
       id: record.id,
       full_name: record.fullName,
@@ -109,7 +122,7 @@ export const sendToSupabase = async (record: SubmissionRecord): Promise<boolean>
       campus_popup_idea: record.campusPopUpIdea || '',
       why_google_gemini_ambassador: record.whyGoogleGeminiAmbassador || '',
       video_pitch_url: record.videoPitchUrl || '',
-      study_hack_summary: record.studyHackSummary || null,
+      study_hack_summary: aiSummaryParts.length > 0 ? aiSummaryParts.join(' | ') : (record.studyHackSummary || null),
       agreed_to_terms: Boolean(record.agreedToTerms),
       status: record.status || 'submitted',
     };

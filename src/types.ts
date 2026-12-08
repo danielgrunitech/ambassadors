@@ -54,6 +54,11 @@ export interface ApplicationFormData {
   instagramUrl?: string;
   youtubeUrl?: string;
 
+  // שימוש ב-AI
+  aiUsageFrequency?: string;
+  googleAiToolsUsed?: string[];
+  bestStudyAiUse?: string;
+
   // חלק 2: תראו לנו את הניצוץ שלכם! ✨
   // אתגר 1: חוקרי ג'מיניי (חובבי ה-AI) 🤖
   canvasCampusProblem: string;
@@ -75,6 +80,7 @@ export interface ApplicationFormData {
   // חלק 3: רגע הפיץ' 🎙️
   videoPitchUrl: string;
   studyHackSummary?: string;
+  canAttendAllMeetings?: string;
   agreedToTerms: boolean;
 
   // Backward compatibility fields
