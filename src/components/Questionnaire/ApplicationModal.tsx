@@ -42,7 +42,7 @@ const TOTAL_STEPS = 3;
 
 const STEP_DEFINITIONS = [
   { step: 1, title: '01', label: 'נעים להכיר ☕', subtitle: 'פרטים אישיים ואקדמיים' },
-  { step: 2, title: '02', label: 'הניצוץ שלכם ✨', subtitle: '5 אתגרי יצירתיות ו-AI' },
+  { step: 2, title: '02', label: 'הניצוץ שלכם ✨', subtitle: '4 אתגרי יצירתיות ו-AI' },
   { step: 3, title: '03', label: 'רגע הפיץ\' 🎙️', subtitle: 'סרטון קצר והגשה' },
 ];
 
@@ -160,13 +160,10 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
         newErrors.viralContentDescription = 'נא לפרט מה הפך את התוכן למוצלח ואיזה ערך הקהל קיבל (אתגר 2)';
       }
       if (!formData.communityLeadershipStory.trim()) {
-        newErrors.communityLeadershipStory = 'נא לספר על מיזם או פרויקט שהובלתם מאפס (אתגר 3)';
-      }
-      if (!formData.campusPopUpIdea.trim()) {
-        newErrors.campusPopUpIdea = 'נא להציע רעיון לפעילות פופ-אפ בקמפוס (אתגר 4)';
+        newErrors.communityLeadershipStory = 'נא לספר על יוזמה שהובלתם ולהציע רעיון לפעילות בקמפוס (אתגר 3)';
       }
       if (!formData.whyGoogleGeminiAmbassador.trim()) {
-        newErrors.whyGoogleGeminiAmbassador = 'ספרו לנו למה אתם באמת רוצים להיות שגרירי Gemini (אתגר 5)';
+        newErrors.whyGoogleGeminiAmbassador = 'ספרו לנו למה אתם באמת רוצים להיות שגרירי Google (אתגר 4)';
       }
     }
 
@@ -924,103 +921,60 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                       </div>
                     </div>
 
-                    {/* אתגר 3: בוני הקהילה (מחברי הקמפוס) */}
+                    {/* אתגר 3: הובלת קהילה ופעילות בקמפוס */}
                     <div className="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-sm space-y-4">
                       <div className="flex items-center justify-between pb-3 border-b border-gray-100">
                         <div className="flex items-center gap-2.5">
                           <span className="w-1.5 h-5 bg-[#34A853] rounded-full inline-block" />
                           <h5 className="font-google-heading font-bold text-base text-gray-900">
-                            אתגר 3: בוני הקהילה (מחברי הקמפוס) 🤝
+                            אתגר 3: הובלת קהילה ופעילות בקמפוס 🤝
                           </h5>
                         </div>
                         <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#34A853] border border-emerald-200 font-google-heading">
-                          Community
+                          Community &amp; Campus
                         </span>
                       </div>
-
-                      <label htmlFor="app-communityLeadershipStory" className="block text-sm font-google-heading font-medium text-gray-800">
-                        ספרו לנו על פעם שבה הובלתם פרויקט, יוזמה או אירוע מאפס (באקדמיה, בצבא, או בקהילת סטודנטים). מה היה האתגר הכי מורכב בדרך, ואיך רתמתם אנשים לעבודה משותפת כדי להגיע לתוצאה? <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
-                      </label>
-                      <textarea
-                        id="app-communityLeadershipStory"
-                        rows={3}
-                        maxLength={800}
-                        required
-                        aria-required="true"
-                        aria-invalid={Boolean(errors.communityLeadershipStory)}
-                        aria-describedby={errors.communityLeadershipStory ? 'err-communityLeadershipStory' : undefined}
-                        value={formData.communityLeadershipStory}
-                        onChange={(e) => handleChange('communityLeadershipStory', e.target.value)}
-                        placeholder="הקמתי / הובלתי את... האתגר המרכזי היה... הצלחתי לרתום אנשים על ידי..."
-                        className="w-full p-4 rounded-2xl border border-gray-300 hover:border-gray-400 focus:border-[#34A853] focus:ring-4 focus:ring-emerald-500/10 bg-gray-50/50 hover:bg-white focus:bg-white text-gray-900 text-sm leading-relaxed outline-none font-google-body placeholder-gray-400"
-                      />
-                      <div className="flex items-center justify-between mt-1 text-[11px] text-gray-400 font-google-body">
-                        {errors.communityLeadershipStory ? (
-                          <p id="err-communityLeadershipStory" role="alert" className="text-xs text-[#EA4335] font-medium">{errors.communityLeadershipStory}</p>
-                        ) : (
-                          <span />
-                        )}
-                        <span className={formData.communityLeadershipStory.length >= 800 ? 'text-[#EA4335] font-semibold' : ''}>
-                          {formData.communityLeadershipStory.length} / 800 תווים
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* אתגר 4: ניצוץ בקמפוס (המפעילים היצירתיים) */}
-                    <div className="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-sm space-y-4">
-                      <div className="flex items-center justify-between pb-3 border-b border-gray-100">
-                        <div className="flex items-center gap-2.5">
-                          <span className="w-1.5 h-5 bg-[#FBBC04] rounded-full inline-block" />
-                          <h5 className="font-google-heading font-bold text-base text-gray-900">
-                            אתגר 4: ניצוץ בקמפוס (המפעילים היצירתיים) 💡
-                          </h5>
-                        </div>
-                        <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-google-heading">
-                          Campus Pop-Up
-                        </span>
-                      </div>
-
-                      <p className="font-google-body text-xs text-gray-600 leading-relaxed">
-                        אנחנו רוצים לשנות מהקצה לקצה את הדרך שבה סטודנטים נעזרים ב-AI בקמפוס! תציעו רעיון מפתיע ומחוץ לקופסה לאירוע שטח או פעילות פופ-אפ בקמפוס (בדשא, בספריה, או בין ההרצאות) שתשנה לחלוטין את האופן שבו סטודנטים משתמשים ב-Gemini ובכל כלי AI אחר של Google ביום-יום האקדמי שלהם.
-                      </p>
 
                       <div>
-                        <label htmlFor="app-campusPopUpIdea" className="block text-sm font-google-heading font-medium text-gray-800 mb-1">
-                          מה הרעיון, איך הוא נראה בפועל ומה יגרום לסטודנטים לפנות זמן ולהשתתף? (נסחו ב-2–4 משפטים ממוקדים) <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
+                        <label htmlFor="app-communityLeadershipStory" className="block text-sm font-google-heading font-medium text-gray-800 mb-1">
+                          ספרו לנו על יוזמה או אירוע שהובלתם (באקדמיה, בצבא או בקהילת סטודנטים) – והציעו רעיון לפעילות שטח או פופ-אפ בקמפוס. <span className="text-[#EA4335] font-bold" aria-hidden="true">*</span>
                         </label>
+                        <p className="font-google-body text-xs text-gray-500 mb-2">
+                          בחלק הראשון, תארו בקצרה פרויקט שהובלתם, מה היה האתגר המרכזי ואיך רתמתם אנשים לפעולה. בחלק השני, הציעו רעיון מקורי לאירוע פופ-אפ בקמפוס שיחשוף סטודנטים ל-Gemini ולכלי ה-AI של Google, ומה יגרום להם לפנות זמן ולהשתתף.
+                        </p>
                         <textarea
-                          id="app-campusPopUpIdea"
-                          rows={3}
-                          maxLength={500}
+                          id="app-communityLeadershipStory"
+                          rows={4}
+                          maxLength={1000}
                           required
                           aria-required="true"
-                          aria-invalid={Boolean(errors.campusPopUpIdea)}
-                          aria-describedby={errors.campusPopUpIdea ? 'err-campusPopUpIdea' : undefined}
-                          value={formData.campusPopUpIdea}
-                          onChange={(e) => handleChange('campusPopUpIdea', e.target.value)}
-                          placeholder="הרעיון שלי הוא אירוע שטח שבו... הסטודנטים יחוו... ומה שימשוך אותם לעצור ולהשתתף הוא..."
-                          className="w-full p-4 rounded-2xl border border-gray-300 hover:border-gray-400 focus:border-[#FBBC04] focus:ring-4 focus:ring-amber-500/10 bg-gray-50/50 hover:bg-white focus:bg-white text-gray-900 text-sm leading-relaxed outline-none font-google-body placeholder-gray-400"
+                          aria-invalid={Boolean(errors.communityLeadershipStory)}
+                          aria-describedby={errors.communityLeadershipStory ? 'err-communityLeadershipStory' : undefined}
+                          value={formData.communityLeadershipStory}
+                          onChange={(e) => handleChange('communityLeadershipStory', e.target.value)}
+                          placeholder="פרויקט שהובלתי: ... | הרעיון שלי לפעילות בקמפוס: ..."
+                          className="w-full p-4 rounded-2xl border border-gray-300 hover:border-gray-400 focus:border-[#34A853] focus:ring-4 focus:ring-emerald-500/10 bg-gray-50/50 hover:bg-white focus:bg-white text-gray-900 text-sm leading-relaxed outline-none font-google-body placeholder-gray-400"
                         />
                         <div className="flex items-center justify-between mt-1 text-[11px] text-gray-400 font-google-body">
-                          {errors.campusPopUpIdea ? (
-                            <p id="err-campusPopUpIdea" role="alert" className="text-xs text-[#EA4335] font-medium">{errors.campusPopUpIdea}</p>
+                          {errors.communityLeadershipStory ? (
+                            <p id="err-communityLeadershipStory" role="alert" className="text-xs text-[#EA4335] font-medium">{errors.communityLeadershipStory}</p>
                           ) : (
                             <span />
                           )}
-                          <span className={formData.campusPopUpIdea.length >= 500 ? 'text-[#EA4335] font-semibold' : ''}>
-                            {formData.campusPopUpIdea.length} / 500 תווים
+                          <span className={formData.communityLeadershipStory.length >= 1000 ? 'text-[#EA4335] font-semibold' : ''}>
+                            {formData.communityLeadershipStory.length} / 1000 תווים
                           </span>
                         </div>
                       </div>
                     </div>
 
-                    {/* אתגר 5: מד האהבה לגוגל (מספרי הסיפורים) */}
+                    {/* אתגר 4: מד האהבה לגוגל (מספרי הסיפורים) */}
                     <div className="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-sm space-y-4">
                       <div className="flex items-center justify-between pb-3 border-b border-gray-100">
                         <div className="flex items-center gap-2.5">
                           <span className="w-1.5 h-5 bg-[#1a73e8] rounded-full inline-block" />
                           <h5 className="font-google-heading font-bold text-base text-gray-900">
-                            אתגר 5: מד האהבה לגוגל (מספרי הסיפורים) 💙
+                            אתגר 4: מד האהבה לגוגל (מספרי הסיפורים) 💙
                           </h5>
                         </div>
                         <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-[#1a73e8] border border-blue-200 font-google-heading">
