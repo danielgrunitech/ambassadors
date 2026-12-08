@@ -198,6 +198,9 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
       if (!formData.googleAiToolsUsed || formData.googleAiToolsUsed.length === 0) {
         newErrors.googleAiToolsUsed = 'נא לבחור לפחות אפשרות אחת';
       }
+      if (formData.googleAiToolsUsed?.includes('אחר') && !formData.customGoogleAiTool?.trim()) {
+        newErrors.customGoogleAiTool = 'נא לציין באילו כלי AI נוספים אתם משתמשים';
+      }
       if (!formData.bestStudyAiUse?.trim()) {
         newErrors.bestStudyAiUse = 'נא לספר בקצרה על שימוש ב-AI שעזר לכם בלימודים';
       }
@@ -918,6 +921,29 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                         {errors.googleAiToolsUsed && (
                           <p id="err-googleAiToolsUsed" role="alert" className="text-xs text-[#EA4335] mt-2 font-medium">{errors.googleAiToolsUsed}</p>
                         )}
+
+                        {formData.googleAiToolsUsed?.includes('אחר') && (
+                          <div className="mt-3">
+                            <label htmlFor="app-customGoogleAiTool" className="block text-xs font-google-heading font-medium text-gray-700 mb-1">
+                              באילו כלי AI נוספים אתם משתמשים? <span className="text-[#EA4335]">*</span>
+                            </label>
+                            <input
+                              id="app-customGoogleAiTool"
+                              type="text"
+                              required
+                              aria-required="true"
+                              aria-invalid={Boolean(errors.customGoogleAiTool)}
+                              aria-describedby={errors.customGoogleAiTool ? 'err-customGoogleAiTool' : undefined}
+                              value={formData.customGoogleAiTool || ''}
+                              onChange={(e) => handleChange('customGoogleAiTool', e.target.value)}
+                              placeholder="למשל: Veo, Imagen, Jules או כלי AI אחרים..."
+                              className="w-full px-4 py-2.5 rounded-xl border border-gray-300 hover:border-gray-400 focus:border-[#1a73e8] focus:ring-2 focus:ring-blue-500/10 bg-gray-50 hover:bg-white focus:bg-white text-gray-900 text-sm outline-none font-google-body placeholder-gray-400"
+                            />
+                            {errors.customGoogleAiTool && (
+                              <p id="err-customGoogleAiTool" role="alert" className="text-xs text-[#EA4335] mt-1 font-medium">{errors.customGoogleAiTool}</p>
+                            )}
+                          </div>
+                        )}
                       </div>
 
                       {/* Best Study AI Use */}
@@ -953,56 +979,18 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                   </div>
                 )}
 
-                {/* ================= חלק 2: הניצוץ שלכם ✨ ================= */}
+                {/* ================= חלק 2: הרעיונות, התוכן וההובלה שלכם ================= */}
                 {currentStep === 2 && (
                   <div className="space-y-5 animate-in fade-in duration-200">
-                    {/* Header Banner */}
-                    <div className="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-sm relative overflow-hidden">
-                      <div className="h-1.5 w-full bg-gradient-to-r from-[#EA4335] via-[#FBBC04] to-[#1a73e8] absolute top-0 left-0" />
-
-                      <div className="flex items-start justify-between gap-4">
-                        <div className="space-y-2 flex-1">
-                          <div className="flex items-center gap-2">
-                            <span className="font-google-heading font-black text-[#EA4335] text-xs uppercase tracking-wider">
-                              SPARK IDEAS ✦ חלק 2
-                            </span>
-                            <span className="text-gray-300">•</span>
-                            <span className="text-xs text-gray-500 font-medium font-google-body">4 אתגרי עומק</span>
-                          </div>
-
-                          <h4 className="text-xl sm:text-2xl font-google-heading font-black text-gray-900 tracking-tight flex items-center gap-2">
-                            <span>הרעיונות, התוכן וההובלה שלכם</span>
-                          </h4>
-
-                          <p className="font-google-body text-sm text-gray-700 leading-relaxed">
-                            בלי תשובות ארוכות מדי – הציגו לנו את הניסיון, היכולות והחשיבה המקורית שלכם דרך האתגרים הבאים:
-                          </p>
-                        </div>
-
-                        {/* Nano Banana 3D Sticker Accent */}
-                        <div className="hidden sm:block shrink-0 pt-2">
-                          <img
-                            src="/star-emoticon.png"
-                            alt=""
-                            aria-hidden="true"
-                            className="w-16 h-16 object-contain drop-shadow-md"
-                          />
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* אתגר 1: חוקרי ג'מיניי (Gemini Canvas) */}
+                    {/* אתגר 1: חוקרי ג'מיניי */}
                     <div className="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-sm space-y-5">
-                      <div className="flex items-center justify-between pb-3 border-b border-gray-100">
+                      <div className="flex items-center pb-3 border-b border-gray-100">
                         <div className="flex items-center gap-2.5">
                           <span className="w-1.5 h-5 bg-[#1a73e8] rounded-full inline-block" />
                           <h5 className="font-google-heading font-bold text-base text-gray-900">
-                            אתגר 1: חוקרי ג'מיניי (חובבי ה-AI) 🤖
+                            אתגר 1: חוקרי ג'מיניי (חובבי ה-AI)
                           </h5>
                         </div>
-                        <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-[#1a73e8] border border-blue-200 font-google-heading">
-                          Gemini AI
-                        </span>
                       </div>
 
                       {/* Google AI Lab Context Box */}
@@ -1052,18 +1040,15 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                       </div>
                     </div>
 
-                    {/* אתגר 2: בדיקת וייב ויראלי (יוצרי התוכן) */}
+                    {/* אתגר 2: יצירת תוכן ונוכחות דיגיטלית */}
                     <div className="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-sm space-y-5">
-                      <div className="flex items-center justify-between pb-3 border-b border-gray-100">
+                      <div className="flex items-center pb-3 border-b border-gray-100">
                         <div className="flex items-center gap-2.5">
                           <span className="w-1.5 h-5 bg-[#EA4335] rounded-full inline-block" />
                           <h5 className="font-google-heading font-bold text-base text-gray-900">
-                            אתגר 2: יצירת תוכן ונוכחות דיגיטלית (יוצרי התוכן) 📲
+                            אתגר 2: יצירת תוכן ונוכחות דיגיטלית (יוצרי התוכן)
                           </h5>
                         </div>
-                        <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-red-50 text-[#EA4335] border border-red-200 font-google-heading">
-                          Content & Reach
-                        </span>
                       </div>
 
                       <p className="font-google-body text-xs text-gray-600 leading-relaxed">
@@ -1112,16 +1097,13 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
 
                     {/* אתגר 3: הובלת קהילה ופעילות בקמפוס */}
                     <div className="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-sm space-y-4">
-                      <div className="flex items-center justify-between pb-3 border-b border-gray-100">
+                      <div className="flex items-center pb-3 border-b border-gray-100">
                         <div className="flex items-center gap-2.5">
                           <span className="w-1.5 h-5 bg-[#34A853] rounded-full inline-block" />
                           <h5 className="font-google-heading font-bold text-base text-gray-900">
-                            אתגר 3: הובלת קהילה ופעילות בקמפוס 🤝
+                            אתגר 3: הובלת קהילה ופעילות בקמפוס
                           </h5>
                         </div>
-                        <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-[#34A853] border border-emerald-200 font-google-heading">
-                          Community &amp; Campus
-                        </span>
                       </div>
 
                       <div>
@@ -1157,18 +1139,15 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({
                       </div>
                     </div>
 
-                    {/* אתגר 4: מד האהבה לגוגל (מספרי הסיפורים) */}
+                    {/* אתגר 4: מד האהבה לגוגל */}
                     <div className="bg-white rounded-3xl border border-gray-200 p-6 sm:p-8 shadow-sm space-y-4">
-                      <div className="flex items-center justify-between pb-3 border-b border-gray-100">
+                      <div className="flex items-center pb-3 border-b border-gray-100">
                         <div className="flex items-center gap-2.5">
                           <span className="w-1.5 h-5 bg-[#1a73e8] rounded-full inline-block" />
                           <h5 className="font-google-heading font-bold text-base text-gray-900">
-                            אתגר 4: מד האהבה לגוגל (מספרי הסיפורים) 💙
+                            אתגר 4: מד האהבה לגוגל (מספרי הסיפורים)
                           </h5>
                         </div>
-                        <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-[#1a73e8] border border-blue-200 font-google-heading">
-                          Why Gemini Ambassador
-                        </span>
                       </div>
 
                       <label htmlFor="app-whyGoogleGeminiAmbassador" className="block text-sm font-google-heading font-medium text-gray-800">

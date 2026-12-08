@@ -57,6 +57,7 @@ export interface ApplicationFormData {
   // שימוש ב-AI
   aiUsageFrequency?: string;
   googleAiToolsUsed?: string[];
+  customGoogleAiTool?: string;
   bestStudyAiUse?: string;
 
   // חלק 2: תראו לנו את הניצוץ שלכם! ✨

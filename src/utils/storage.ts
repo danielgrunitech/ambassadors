@@ -27,6 +27,7 @@ export const INITIAL_FORM_DATA: ApplicationFormData = {
   // שימוש ב-AI
   aiUsageFrequency: '',
   googleAiToolsUsed: [],
+  customGoogleAiTool: '',
   bestStudyAiUse: '',
 
   // חלק 2: תראו לנו את הניצוץ שלכם! ✨
@@ -92,9 +93,13 @@ export const sendToSupabase = async (record: SubmissionRecord): Promise<boolean>
       p === 'אחר' && record.customPlatform?.trim() ? `אחר: ${record.customPlatform.trim()}` : p
     );
 
+    const resolvedGoogleAiTools = (record.googleAiToolsUsed || []).map((t) =>
+      t === 'אחר' && record.customGoogleAiTool?.trim() ? `אחר: ${record.customGoogleAiTool.trim()}` : t
+    );
+
     const aiSummaryParts = [
       record.aiUsageFrequency ? `תדירות AI: ${record.aiUsageFrequency}` : '',
-      record.googleAiToolsUsed?.length ? `כלי Google AI: ${record.googleAiToolsUsed.join(', ')}` : '',
+      resolvedGoogleAiTools.length ? `כלי Google AI: ${resolvedGoogleAiTools.join(', ')}` : '',
       record.bestStudyAiUse?.trim() ? `שימוש שעזר בלימודים: ${record.bestStudyAiUse.trim()}` : '',
       record.canAttendAllMeetings ? `השתתפות ב-5 מפגשים: ${record.canAttendAllMeetings}` : '',
     ].filter(Boolean);

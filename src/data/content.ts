@@ -49,6 +49,7 @@ export const GOOGLE_AI_TOOLS = [
   "NotebookLM",
   "Google AI Studio",
   "Gemini ב-Workspace (Docs / Gmail)",
+  "אחר",
   "עדיין לא יצא לי להשתמש"
 ];
 
